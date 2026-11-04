@@ -1,0 +1,41 @@
+
+
+
+    .cart-img-modern {
+        width: 100%;
+        max-width: 90px;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+    .qty-control {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid #dee2e6;
+        border-radius: 50rem;
+        overflow: hidden;
+        background: #fff;
+    }
+    .qty-control .qty-btn {
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #343a40;
+        text-decoration: none;
+        transition: background .15s;
+    }
+    .qty-control .qty-btn:hover {
+        background: #f1f3f5;
+        text-decoration: none;
+    }
+    .qty-control .qty-value {
+        min-width: 36px;
+        text-align: center;
+        font-weight: 600;
+    }
+    .cart-item { border: 0; border-radius: 16px; }
+    .cart-remove { color: #adb5bd; transition: color .15s; }
+    .cart-remove:hover { color: #dc3545; }
+
