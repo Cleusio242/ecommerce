@@ -1,0 +1,116 @@
+{% load omfilters %}
+{% load static %}
+
+<header class="sticky-top shadow-sm">
+    <!-- Barra de aviso superior -->
+    <div class="bg-dark text-white small py-1 d-none d-md-block">
+        <div class="container d-flex justify-content-between">
+            <span><i class="fas fa-truck me-1"></i> Entregas em todo o país</span>
+            <span><i class="fas fa-headset me-1"></i> Apoio ao cliente: seg-sext</span>
+        </div>
+    </div>
+
+    <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom py-2">
+        <div class="container">
+
+            <!-- Logo -->
+            <a class="navbar-brand d-flex align-items-center fw-bold text-primary" href="{% url 'produto:home_url' %}">
+                <img src="{% static 'media/logo_home_bmchova.jpeg' %}" alt="Logo Loja Bm Chova"
+                    height="44"  class="me-2">
+                <span class="d-none d-sm-inline"></span>
+            </a>
+
+            <!-- Carrinho (mobile) + Toggler -->
+            <div class="d-flex align-items-center d-lg-none ms-auto me-2">
+                <a class="btn btn-outline-primary position-relative" href="{% url 'produto:carrinho' %}"
+                    aria-label="Carrinho">
+                    <i class="fas fa-shopping-cart"></i>
+                    {% if request.session.carrinho %}
+                    <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                        {{ request.session.carrinho|cart_total_qtd }}
+                    </span>
+                    {% endif %}
+                </a>
+            </div>
+
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse"
+                data-bs-target="#navbarMain" aria-controls="navbarMain" aria-expanded="false"
+                aria-label="Abrir menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarMain">
+
+                <!-- Busca -->
+                <form class="d-flex flex-grow-1 mx-lg-4 my-3 my-lg-0" method="GET"
+                    action="{% url 'produto:busca' %}" role="search">
+                    <div class="input-group">
+                        <input name="termo" value="{{ request.GET.termo }}" type="search"
+                            class="form-control border-primary" placeholder="Pesquisar produtos..."
+                            aria-label="Pesquisar produtos">
+                        <button class="btn btn-primary px-3" type="submit" aria-label="Pesquisar">
+                            <i class="fas fa-search"></i>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Ações do utilizador -->
+                <ul class="navbar-nav ms-lg-auto align-items-lg-center gap-lg-2">
+
+                    {% if request.user.is_authenticated %}
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle d-flex align-items-center" href="#"
+                            id="navbarAccount" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            <i class="fas fa-user-circle fs-5 me-2"></i>
+                            <span>{{ request.user.first_name|default:request.user.username }}</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow border-0" aria-labelledby="navbarAccount">
+                            <li>
+                                <a class="dropdown-item" href="{% url 'pedido:lista' %}">
+                                    <i class="fas fa-box me-2 text-muted"></i>Meus pedidos
+                                </a>
+                            </li>
+                            <li>
+                                <a class="dropdown-item" href="{% url 'perfil:criar' %}">
+                                    <i class="fas fa-id-card me-2 text-muted"></i>Atualizar meus dados
+                                </a>
+                            </li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <a class="dropdown-item text-danger" href="{% url 'perfil:logout' %}">
+                                    <i class="fas fa-sign-out-alt me-2"></i>Sair
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    {% else %}
+                    <li class="nav-item">
+                        <a class="nav-link" href="{% url 'perfil:criar' %}">
+                            <i class="fas fa-sign-in-alt me-1"></i>Entrar
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="btn btn-primary btn-sm px-3" href="{% url 'perfil:criar' %}">
+                            Criar conta
+                        </a>
+                    </li>
+                    {% endif %}
+
+                    <!-- Carrinho (desktop) -->
+                    <li class="nav-item d-none d-lg-block">
+                        <a class="btn btn-outline-primary position-relative ms-lg-2"
+                            href="{% url 'produto:carrinho' %}" aria-label="Carrinho">
+                            <i class="fas fa-shopping-cart me-1"></i> Carrinho
+                            {% if request.session.carrinho %}
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+                                {{ request.session.carrinho|cart_total_qtd }}
+                                <span class="visually-hidden">itens no carrinho</span>
+                            </span>
+                            {% endif %}
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>

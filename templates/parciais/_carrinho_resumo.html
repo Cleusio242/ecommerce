@@ -1,0 +1,39 @@
+{% load static %}
+{% load omfilters %}
+
+<ul class="list-group list-group-flush">
+    {% for linha in carrinho.values %}
+    <li class="list-group-item px-0">
+        <div class="d-flex align-items-center">
+            <img src="{% get_media_prefix %}{{ linha.imagem }}"
+                 alt="{{ linha.produto_nome }}"
+                 style="width:64px;height:64px;object-fit:cover;border-radius:12px; margin-right:12px;">
+
+            <div class="ml-3 flex-grow-1">
+                <a class="font-weight-bold text-dark" href="{% url 'produto:detalhe' linha.slug %}">
+                    {{ linha.produto_nome }}
+                </a>
+                {% if linha.variacao_nome %}
+                <span class="badge badge-light border ms-2 text-dark">{{ linha.variacao_nome }}</span>
+                {% endif %}
+                <div class="small text-muted">
+                    {{ linha.quantidade }} ×
+                    {% if linha.preco_unitario_promocional %}
+                        {{ linha.preco_unitario_promocional|formata_preco }}
+                    {% else %}
+                        {{ linha.preco_unitario|formata_preco }}
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="font-weight-bold text-right">
+                {% if linha.preco_quantitativo_promocional %}
+                    {{ linha.preco_quantitativo_promocional|formata_preco }}
+                {% else %}
+                    {{ linha.preco_quantitativo|formata_preco }}
+                {% endif %}
+            </div>
+        </div>
+    </li>
+    {% endfor %}
+</ul>

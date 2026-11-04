@@ -1,0 +1,92 @@
+{% load static %}
+
+<!-- Footer da Loja Virtual -->
+<footer class="bg-dark text-light pt-5 pb-4 mt-5">
+  <div class="container text-center text-md-start">
+    <div class="row text-center text-md-start">
+
+      <!-- Coluna 1: Sobre a Loja -->
+      <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mt-3">
+        <h5 class="text-uppercase mb-4 font-weight-bold text-primary">
+          <img src="{% static 'media/logo-footer2.png' %}" alt="BmChova_footer"
+            height="44"  class="me-2">
+        </h5>
+        <p>Oferecemos os melhores produtos com qualidade garantida, entrega rápida para toda Luanda e atendimento especializado 24/7.</p>
+        <div class="mt-3">
+          <a href="#" class="text-light me-3 fs-5"><i class="bi bi-facebook"></i></a>
+          <a href="#" class="text-light me-3 fs-5"><i class="bi bi-instagram"></i></a>
+          <a href="#" class="text-light me-3 fs-5"><i class="bi bi-whatsapp"></i></a>
+          <a href="#" class="text-light fs-5"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+
+      <!-- Coluna 2: Links Úteis / Institucional -->
+      <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mt-3">
+        <h6 class="text-uppercase mb-4 font-weight-bold">Institucional</h6>
+        <p><a href="{% url 'produto:sobrenos_url' %}" class="text-light text-decoration-none hover-link">Sobre Nós</a></p>
+        <p><a href="{% url 'produto:politicadeprivacidade_url' %}" class="text-light text-decoration-none hover-link">Políticas de Privacidade</a></p>
+        <p><a href="{% url 'produto:termoscondicoes_url' %}" class="text-light text-decoration-none hover-link">Termos e Condições</a></p>
+        <p><a href="{% url 'produto:trocasdevolucoes_url' %}" class="text-light text-decoration-none hover-link">Trocas e Devoluções</a></p>
+      </div>
+      <!-- Coluna 3: Atendimento / Ajuda -->
+      <div class="col-md-3 col-lg-2 col-xl-2 mx-auto mt-3">
+        <h6 class="text-uppercase mb-4 font-weight-bold">Ajuda</h6>
+        <p><a href="{% url 'produto:faleconosco_url' %}" class="text-light text-decoration-none hover-link">Central de Ajuda</a></p>
+        <p><a href="{% url 'produto:resumodacompra' %}" class="text-light text-decoration-none hover-link">Meus Pedidos</a></p>
+        <p><a href="#" class="text-light text-decoration-none hover-link">Rastreamento</a></p>
+        <p><a href="{% url 'produto:faleconosco_url' %}" class="text-light text-decoration-none hover-link">Fale Conosco</a></p>
+      </div>
+
+      <!-- Coluna 4: Newsletter -->
+      <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
+        <h6 class="text-uppercase mb-4 font-weight-bold">Receba Ofertas</h6>
+        <p class="small">Cadastre seu e-mail e receba cupons de desconto exclusivos!</p>
+        <form action="#" method="POST">
+          <div class="input-group mb-3">
+            <input type="email" class="form-control" placeholder="Seu e-mail" aria-label="Seu e-mail" required>
+            <button class="btn btn-primary fw-bold" type="submit">Cadastrar</button>
+          </div>
+        </form>
+      </div>
+
+    </div>
+
+    <hr class="mb-4 my-4 border-secondary">
+
+    <!-- Seção de Pagamentos e Segurança -->
+    <div class="row align-items-center">
+      <div class="col-md-6 text-center text-md-start mb-3 mb-md-0">
+        <span class="small text-secondary me-2">Formas de Pagamento:</span>
+        <span class="fs-4 me-2"><i class="bi bi-credit-card-2-front" title="Cartão de Crédito"></i></span>
+        <span class="fs-4 me-2"><i class="bi bi-qr-code-scan" title="QR-code"></i></span>
+        <span class="fs-4 me-2"><i class="bi bi-barcode" title="B"></i></span>
+      </div>
+      <div class="col-md-6 text-center text-md-end">
+        <span class="small text-secondary me-2">Segurança:</span>
+        <span class="badge bg-outline-light border border-secondary text-light">
+          <i class="bi bi-shield-lock-fill text-success"></i> SSL 100% Seguro
+        </span>
+      </div>
+    </div>
+
+    <hr class="mb-4 my-4 border-secondary">
+
+    <!-- Direitos Autorais -->
+    <div class="row align-items-center">
+      <div class="col-md-12 text-center">
+        <p class="small text-secondary mb-0">
+          © {% now "Y" %} Loja Bm-Chova. Todos os direitos reservados. NIF: 5000506893 / +244 937 493 958 
+        </p>
+      </div>
+    </div>
+
+  </div>
+</footer>
+
+
+
+<script src="{% static 'assets/bootstrap/js/jquery-3.2.1.slim.min.js'%}"></script>
+<script src="{% static 'assets/bootstrap/js/popper.min.js'%}"></script>
+<script src="{% static 'assets/bootstrap/js/bootstrap.min.js'%}"></script>
+<script defer src="{% static 'assets/font-awesome/js/all.js'%}"></script>
+<script src="{% static 'assets/custom/js/scripts.js'%}"></script>

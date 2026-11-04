@@ -1,0 +1,84 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load omfilters %}
+
+
+{% block titulo %}{{ produto.nome }} | {% endblock %}
+
+{% block conteudo %}
+<link rel="stylesheet" href="{% static 'assets/custom/css/styledetalhe.css' %}">
+
+<div class="produto py-3 py-lg-4">
+    <div class="row align-items-start">
+
+        <div class="col-lg-6 mb-4 mb-lg-0">
+            <div class="produto-galeria">
+                {% if produto.imagem %}
+                <img src="{{ produto.imagem.url }}" alt="{{ produto.nome }}">
+                {% else %}
+                <span class="produto-galeria-vazia">Sem imagem</span>
+                {% endif %}
+
+                {% if produto.preco_marketing_promocional %}
+                <span class="produto-selo">Promoção</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="produto-painel pl-lg-4">
+                <h1 class="produto-titulo">{{ produto.nome }}</h1>
+                <p class="produto-resumo">{{ produto.descricao_curta }}</p>
+
+                <div class="produto-precos">
+                    {% if produto.preco_marketing_promocional %}
+                    <span id="variation-preco-promocional" class="product-price">
+                        {{ produto.preco_marketing_promocional|formata_preco }}
+                    </span>
+                    <span id="variation-preco" class="product-old-price">
+                        {{ produto.preco_marketing|formata_preco }}
+                    </span>
+                    {% else %}
+                    <span id="variation-preco" class="product-price">
+                        {{ produto.preco_marketing|formata_preco }}
+                    </span>
+                    {% endif %}
+                </div>
+
+                <form action="{% url 'produto:adicionaraocarrinho' %}" id="form-add-to-cart">
+                    <div class="form-group mb-4">
+                        <label for="select-variacoes" class="produto-label">Escolha uma opção</label>
+                        <select id="select-variacoes" name="vid" class="form-control produto-select">
+                            {% for variacao in produto.variacao_set.all %}
+
+                            {% if variacao.preco_promocional %}
+                            <option data-preco="{{ variacao.preco|formata_preco }}"
+                                data-preco-promocional="{{ variacao.preco_promocional|formata_preco }}"
+                                value="{{ variacao.id }}">
+                                {% if variacao.nome %}{{ variacao.nome }}{% else %}{{ variacao }}{% endif %}
+                            </option>
+                            {% else %}
+                            <option data-preco="{{ variacao.preco|formata_preco }}" value="{{ variacao.id }}">
+                                {% if variacao.nome %}{{ variacao.nome }}{% else %}{{ variacao }}{% endif %}
+                            </option>
+                            {% endif %}
+
+                            {% endfor %}
+                        </select>
+                    </div>
+
+                    <button type="submit" class="produto-btn">
+                        <i class="fa fa-shopping-cart" aria-hidden="true"></i>
+                        Adicionar ao carrinho
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <section class="produto-descricao">
+        <h2>Sobre este produto</h2>
+        {{ produto.descricao_longa|linebreaks }}
+    </section>
+</div>
+{% endblock %}

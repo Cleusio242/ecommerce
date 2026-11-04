@@ -1,0 +1,147 @@
+{% extends 'base.html' %}
+{% load omfilters %}
+
+{% block titulo %}Resumo da compra | {% endblock %}
+
+{% block conteudo %}
+
+<style>
+    .info-card { border: 0; border-radius: 16px; }
+    .info-label {
+        font-size: .75rem;
+        text-transform: uppercase;
+        letter-spacing: .04em;
+        color: #868e96;
+        margin-bottom: 0;
+    }
+    .info-value { font-weight: 500; margin-bottom: 1rem; word-break: break-word; }
+    .edit-link { font-size: .875rem; }
+    @media (min-width: 992px) {
+        .summary-sticky { position: sticky; top: 90px; }
+    }
+</style>
+
+<div class="mt-3 mb-4">
+    <h2 class="mb-1">Resumo da sua compra</h2>
+    <p class="text-muted">Confira seus dados e os produtos antes de finalizar.</p>
+</div>
+
+<div class="row mb-5">
+
+    {# ===== Coluna esquerda ===== #}
+    <div class="col-lg-8">
+
+        {# Dados do usuário #}
+        <div class="card info-card shadow-sm mb-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0"><i class="far fa-user text-primary mr-2"></i> Dados pessoais</h5>
+                    <a class="edit-link" href="{% url 'perfil:criar' %}">
+                        <i class="fas fa-pen fa-xs"></i> Editar
+                    </a>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-6">
+                        <p class="info-label">Nome</p>
+                        <p class="info-value">{{ usuario.first_name }}</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="info-label">Sobrenome</p>
+                        <p class="info-value">{{ usuario.last_name }}</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="info-label">Idade</p>
+                        <p class="info-value">{{ usuario.perfil.idade }}</p>
+                    </div>
+                    <div class="col-sm-6">
+                        <p class="info-label">Nascimento</p>
+                        <p class="info-value">{{ usuario.perfil.data_nascimento }}</p>
+                    </div>
+                    <div class="col-12">
+                        <p class="info-label">E-mail</p>
+                        <p class="info-value mb-0">{{ usuario.email }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {# Endereço #}
+        <div class="card info-card shadow-sm mb-4">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="mb-0"><i class="fas fa-map-marker-alt text-primary mr-2"></i> Endereço de entrega</h5>
+                    <a class="edit-link" href="{% url 'perfil:criar' %}">
+                        <i class="fas fa-pen fa-xs"></i> Editar
+                    </a>
+                </div>
+
+                <div class="row">
+                    <div class="col-sm-8">
+                        <p class="info-label">Endereço</p>
+                        <p class="info-value">{{ usuario.perfil.endereco }}</p>
+                    </div>
+                    <div class="col-sm-4">
+                        <p class="info-label">Número</p>
+                        <p class="info-value">{{ usuario.perfil.numero }}</p>
+                    </div>
+                    <div class="col-sm-4">
+                        <p class="info-label">Bairro</p>
+                        <p class="info-value mb-0">{{ usuario.perfil.bairro }}</p>
+                    </div>
+                    <div class="col-sm-4">
+                        <p class="info-label">Cidade</p>
+                        <p class="info-value mb-0">{{ usuario.perfil.cidade }}</p>
+                    </div>
+                    <div class="col-sm-4">
+                        <p class="info-label">Província</p>
+                        <p class="info-value mb-0">{{ usuario.perfil.provincia }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        {# Produtos #}
+        <div class="card info-card shadow-sm">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-2">
+                    <h5 class="mb-0"><i class="fas fa-shopping-bag text-primary mr-2"></i> Seus produtos</h5>
+                    <a class="edit-link" href="{% url 'produto:carrinho' %}">
+                        <i class="fas fa-pen fa-xs"></i> Alterar carrinho
+                    </a>
+                </div>
+
+                {% include 'parciais/_carrinho_resumo.html' %}
+            </div>
+        </div>
+    </div>
+
+    {# ===== Coluna direita (resumo) ===== #}
+    <div class="col-lg-4 mt-4 mt-lg-0">
+        <div class="card info-card shadow summary-sticky">
+            <div class="card-body">
+                <h5 class="mb-3">Total do pedido</h5>
+
+                <div class="d-flex justify-content-between mb-2">
+                    <span class="text-muted">Subtotal</span>
+                    <span>{{ carrinho|cart_totals|formata_preco }}</span>
+                </div>
+                <hr>
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <span class="font-weight-bold">Total</span>
+                    <span class="h3 mb-0 text-primary">{{ carrinho|cart_totals|formata_preco }}</span>
+                </div>
+
+                <a class="btn btn-primary btn-lg btn-block" href="{% url 'pedido:salvarpedido' %}">
+                    <i class="fas fa-lock mr-1"></i> Realizar pedido e pagar
+                </a>
+                <a class="btn btn-link btn-block text-muted mt-2" href="{% url 'produto:carrinho' %}">
+                    Voltar ao carrinho
+                </a>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

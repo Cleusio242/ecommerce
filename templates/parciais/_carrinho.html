@@ -1,0 +1,74 @@
+{% load static %}
+{% load omfilters %}
+
+<link rel="stylesheet" href="{% static 'assets/custom/css/stylecarrinho.css' %}">
+
+{% for linha in carrinho.values %}
+<div class="card cart-item shadow-sm mb-3">
+    <div class="card-body">
+        <div class="row align-items-center">
+
+            {# Imagem #}
+            <div class="col-4 col-md-2">
+                <img class="cart-img-modern"
+                     src="{% get_media_prefix %}{{ linha.imagem }}"
+                     alt="{{ linha.produto_nome }}">
+            </div>
+
+            {# Nome e variação #}
+            <div class="col-8 col-md-4">
+                <a class="h6 d-block mb-1 text-dark" href="{% url 'produto:detalhe' linha.slug %}">
+                    {{ linha.produto_nome }}
+                </a>
+                {% if linha.variacao_nome %}
+                <span class="badge badge-light border text-dark">{{ linha.variacao_nome }}</span>
+                {% endif %}
+                <div class="small text-muted mt-1">
+                    {% if linha.preco_unitario_promocional %}
+                        <del>{{ linha.preco_unitario|formata_preco }}</del>
+                        <span class="text-success font-weight-bold">
+                            {{ linha.preco_unitario_promocional|formata_preco }}
+                        </span>
+                    {% else %}
+                        {{ linha.preco_unitario|formata_preco }}
+                    {% endif %}
+                    / un.
+                </div>
+            </div>
+
+            {# Controle de quantidade #}
+            <div class="col-6 col-md-3 mt-3 mt-md-0">
+                <div class="qty-control">
+                    <a class="qty-btn"
+                       href="{% url 'produto:diminuirdocarrinho' %}?vid={{ linha.variacao_id }}"
+                       aria-label="Diminuir quantidade">
+                        <i class="fas fa-minus fa-xs"></i>
+                    </a>
+                    <span class="qty-value">{{ linha.quantidade }}</span>
+                    <a class="qty-btn"
+                       href="{% url 'produto:adicionaraocarrinho' %}?vid={{ linha.variacao_id }}"
+                       aria-label="Aumentar quantidade">
+                        <i class="fas fa-plus fa-xs"></i>
+                    </a>
+                </div>
+            </div>
+
+            {# Total + remover #}
+            <div class="col-6 col-md-3 mt-3 mt-md-0 text-right">
+                <div class="h5 mb-1">
+                    {% if linha.preco_quantitativo_promocional %}
+                        {{ linha.preco_quantitativo_promocional|formata_preco }}
+                    {% else %}
+                        {{ linha.preco_quantitativo|formata_preco }}
+                    {% endif %}
+                </div>
+                <a class="cart-remove small"
+                   href="{% url 'produto:removerdocarrinho' %}?vid={{ linha.variacao_id }}">
+                    <i class="far fa-trash-alt"></i> Remover
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endfor %}

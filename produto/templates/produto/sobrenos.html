@@ -1,0 +1,314 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sobre Nós | Loja Bm Chova</title>
+    <meta name="description" content="Conheça a Loja Bm Chova: a nossa história, missão, valores e a equipa por trás da loja.">
+    
+    
+    <link rel="stylesheet" href="{% static 'assets/custom/css/stylesobrenos.css'%}">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    {% if config_loja and config_loja.favicon %}
+        <link rel="icon" type="image/x-icon" href="{{ config_loja.favicon.url }}">
+    {% else %}
+        <!-- Favicon padrão caso não tenha nada cadastrado no Admin -->
+        <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
+    {% endif %}
+    
+</head>
+<body class="bg-body-tertiary">
+
+    <!-- Navbar -->
+    <header class="sticky-top shadow-sm">
+        {% include 'parciais/_nav.html' %}
+    </header>
+
+    <main>
+
+        <!-- Hero -->
+
+        <section class="hero hero-sobrenos text-white py-5 position-relative">
+
+            <div class="hero-overlay"></div>
+
+            <div class="container py-4 py-lg-5 text-center position-relative">
+                <span class="badge bg-white text-primary mb-3">Sobre nós</span>
+                <h1 class="display-4 fw-bold mb-3">BM CHOVA - TÉCNOLOGIA</h1>
+                <p class="lead mx-auto mb-4" style="max-width: 42rem;">
+                    A sua loja online de confiança em Angola. Qualidade, preços justos e um atendimento que
+                    trata cada cliente como único.
+                </p>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    <a href=" {% url "produto:lista" %}" class="btn btn-light btn-lg px-4">
+                        <i class="fas fa-shopping-bag me-2"></i>Ver produtos
+                    </a>
+                    <a href="#historia" class="btn btn-outline-light btn-lg px-4">A nossa história</a>
+                </div>
+            </div>
+        </section>
+
+        <!-- Números -->
+
+        <section class="container" style="margin-top: -2.5rem;">
+            <div class="card border-0 shadow">
+                <div class="card-body p-4">
+                    <div class="row text-center g-3">
+                        <div class="col-6 col-md-3">
+                            <div class="h2 fw-bold text-primary mb-0">[2018]</div>
+                            <div class="small text-muted">Ano de fundação</div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="h2 fw-bold text-primary mb-0">[5.000+]</div>
+                            <div class="small text-muted">Clientes satisfeitos</div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="h2 fw-bold text-primary mb-0">[500+]</div>
+                            <div class="small text-muted">Produtos disponíveis</div>
+                        </div>
+                        <div class="col-6 col-md-3">
+                            <div class="h2 fw-bold text-primary mb-0">[21]</div>
+                            <div class="small text-muted">Províncias com entrega</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- História -->
+        <section id="historia" class="container py-5 my-lg-4">
+            <div class="row align-items-center g-4 g-lg-5">
+                <div class="col-lg-6">
+                    <div class="story-visual rounded-4 d-flex align-items-center justify-content-center">
+                        <!-- Substitua por uma fotografia real:
+                             <img src="foto-loja.jpg" class="img-fluid rounded-4 w-100 h-100 object-fit-cover" alt="Equipa da Loja Bm Chova"> -->
+                        <i class="fas fa-store text-primary" style="font-size: 6rem; opacity: .4;" aria-hidden="true"></i>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <span class="text-primary fw-semibold text-uppercase small">A nossa história</span>
+                    <h2 class="fw-bold mt-1 mb-3">Nascemos para aproximar os angolanos dos melhores produtos</h2>
+                    <p class="text-muted">
+                        A Loja BMCHOVA - TÉCNOLOGIA nasceu em <strong>2018</strong>, em <strong>Luanda</strong>, com uma ideia simples:
+                        tornar as compras online fáceis, seguras e acessíveis a todos.
+                    </p>
+                    <p class="text-muted">
+                        Começámos com poucos produtos e muita vontade de servir bem. Hoje, continuamos a crescer
+                        graças à confiança dos nossos clientes, sem perder aquilo que nos define: proximidade,
+                        honestidade e cuidado em cada encomenda.
+                    </p>
+                    <ul class="list-unstyled mb-0">
+                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Produtos selecionados com critério</li>
+                        <li class="mb-2"><i class="fas fa-check-circle text-primary me-2"></i>Preços transparentes, sem surpresas</li>
+                        <li><i class="fas fa-check-circle text-primary me-2"></i>Apoio humano antes e depois da compra</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Missão, Visão, Valores -->
+        <section class="bg-white py-5 border-top border-bottom">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold">O que nos guia</h2>
+                    <p class="text-muted mb-0">A nossa missão, visão e os valores que seguimos todos os dias.</p>
+                </div>
+                <div class="row g-3 g-lg-4">
+                    <div class="col-md-4">
+                        <div class="card value-card h-100 border-0 shadow-sm">
+                            <div class="card-body p-4 text-center">
+                                <div class="icon-circle rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3">
+                                    <i class="fas fa-bullseye fa-lg"></i>
+                                </div>
+                                <h3 class="h5 fw-bold">Missão</h3>
+                                <p class="text-muted mb-0">
+                                    Oferecer produtos de qualidade com uma experiência de compra simples, segura e confiável.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card value-card h-100 border-0 shadow-sm">
+                            <div class="card-body p-4 text-center">
+                                <div class="icon-circle rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3">
+                                    <i class="fas fa-eye fa-lg"></i>
+                                </div>
+                                <h3 class="h5 fw-bold">Visão</h3>
+                                <p class="text-muted mb-0">
+                                    Ser a loja online de referência em Angola, reconhecida pela confiança e pelo bom serviço.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="card value-card h-100 border-0 shadow-sm">
+                            <div class="card-body p-4 text-center">
+                                <div class="icon-circle rounded-circle bg-primary text-white d-inline-flex align-items-center justify-content-center mb-3">
+                                    <i class="fas fa-heart fa-lg"></i>
+                                </div>
+                                <h3 class="h5 fw-bold">Valores</h3>
+                                <p class="text-muted mb-0">
+                                    Honestidade, respeito pelo cliente, compromisso com a qualidade e melhoria contínua.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Porquê escolher-nos -->
+        <section class="container py-5 my-lg-4">
+            <div class="text-center mb-5">
+                <h2 class="fw-bold">Porquê comprar na BMCHOVA</h2>
+                <p class="text-muted mb-0">Tudo o que precisa para comprar com tranquilidade.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-sm-6 col-lg-3">
+                    <div class="d-flex gap-3">
+                        <div class="icon-circle rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center">
+                            <i class="fas fa-shield-alt"></i>
+                        </div>
+                        <div>
+                            <h3 class="h6 fw-bold mb-1">Compra segura</h3>
+                            <p class="small text-muted mb-0">Os seus dados são protegidos e tratados com cuidado.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="d-flex gap-3">
+                        <div class="icon-circle rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div>
+                            <h3 class="h6 fw-bold mb-1">Entrega rápida</h3>
+                            <p class="small text-muted mb-0">Levamos a sua encomenda até à porta de casa.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="d-flex gap-3">
+                        <div class="icon-circle rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center">
+                            <i class="fas fa-undo-alt"></i>
+                        </div>
+                        <div>
+                            <h3 class="h6 fw-bold mb-1">Trocas fáceis</h3>
+                            <p class="small text-muted mb-0">Pode trocar ou devolver dentro do prazo.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-sm-6 col-lg-3">
+                    <div class="d-flex gap-3">
+                        <div class="icon-circle rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center">
+                            <i class="fas fa-headset"></i>
+                        </div>
+                        <div>
+                            <h3 class="h6 fw-bold mb-1">Apoio próximo</h3>
+                            <p class="small text-muted mb-0">Equipa disponível para tirar as suas dúvidas.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Equipa -->
+        <section class="bg-white py-5 border-top border-bottom">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="fw-bold">A nossa equipa</h2>
+                    <p class="text-muted mb-0">As pessoas que tornam cada encomenda possível.</p>
+                </div>
+                <div class="row g-4 justify-content-center">
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="text-center">
+                            <div class="avatar rounded-circle bg-primary-subtle text-primary d-inline-flex align-items-center justify-content-center mb-3">
+                                <i class="fas fa-user fa-2x"></i>
+                            </div>
+                            <h3 class="h6 fw-bold mb-0">Rai</h3>
+                            <p class="small text-muted mb-0">Fundador(a) e Diretor(a)</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="text-center">
+                            <div class="avatar rounded-circle bg-primary-subtle text-primary d-inline-flex align-items-center justify-content-center mb-3">
+                                <i class="fas fa-user fa-2x"></i>
+                            </div>
+                            <h3 class="h6 fw-bold mb-0">Emanuel</h3>
+                            <p class="small text-muted mb-0">Apoio ao Cliente</p>
+                        </div>
+                    </div>
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="text-center">
+                            <div class="avatar rounded-circle bg-primary-subtle text-primary d-inline-flex align-items-center justify-content-center mb-3">
+                                <i class="fas fa-user fa-2x"></i>
+                            </div>
+                            <h3 class="h6 fw-bold mb-0">Paulo</h3>
+                            <p class="small text-muted mb-0">Logística e Entregas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contacto / CTA -->
+        <section id="contacto" class="container py-5">
+            <div class="bg-dark text-white rounded-4 p-4 p-lg-5">
+                <div class="row align-items-center g-4">
+                    <div class="col-lg-6">
+                        <h2 class="fw-bold mb-2">Vamos conversar?</h2>
+                        <p class="text-white-50 mb-4">
+                            Tem uma dúvida, sugestão ou quer saber mais sobre a loja? Fale connosco.
+                        </p>
+                        <div class="d-grid gap-2 d-sm-flex">
+                            <a href="mailto:apoio@seudominio.com" class="btn btn-primary">
+                                <i class="fas fa-envelope me-2"></i>Enviar e-mail
+                            </a>
+                            <a href="https://wa.me/244000000000" class="btn btn-outline-light" target="_blank" rel="noopener">
+                                <i class="fab fa-whatsapp me-2"></i>WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                    <div class="col-lg-6">
+                        <ul class="list-unstyled mb-0">
+                            <li class="d-flex gap-3 mb-3">
+                                <i class="fas fa-map-marker-alt mt-1 text-primary-emphasis"></i>
+                                <span>Morro Bento - Rua Do Kikagil, Luanda, Angola</span>
+                            </li>
+                            <li class="d-flex gap-3 mb-3">
+                                <i class="fas fa-phone mt-1 text-primary-emphasis"></i>
+                                <span>+244-937-493-958 / +244-947-145-957</span>
+                            </li>
+                            <li class="d-flex gap-3 mb-3">
+                                <i class="fas fa-envelope mt-1 text-primary-emphasis"></i>
+                                <span>marketingbmchova@gmail.com</span>
+                            </li>
+                            <li class="d-flex gap-3">
+                                <i class="fas fa-clock mt-1 text-primary-emphasis"></i>
+                                <span>Segunda a sexta, 08h00 – 18h00</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer>
+        {% include 'parciais/_footer.html' %}        
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('ano').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>
+
+

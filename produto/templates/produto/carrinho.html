@@ -1,0 +1,58 @@
+{% extends 'base.html' %}
+{% load omfilters %}
+
+{% block titulo %}Carrinho | {% endblock %}
+
+{% block conteudo %}
+
+{% if carrinho %}
+
+{# Lista de produtos #}
+<div class="row mt-3">
+    <div class="col">
+        <h3>Carrinho de compras</h3>
+        <p class="lead">Os produtos, quantidades e preços que você escolheu.</p>
+
+        {% include 'parciais/_carrinho.html' %}
+    </div>
+</div>
+
+{# Resumo do pedido #}
+<div class="row mt-4">
+    <div class="col-lg-5 ml-lg-auto">
+        <div class="card shadow-sm border-0" style="border-radius:16px;">
+            <div class="card-body">
+                <h5 class="mb-3">Resumo do pedido</h5>
+                <div class="d-flex justify-content-between mb-3">
+                    <span class="text-muted">Total</span>
+                    <span class="h4 mb-0">{{ carrinho|cart_totals|formata_preco }}</span>
+                </div>
+
+                {% if request.user.is_authenticated %}
+                <a class="btn btn-lg btn-block btn-primary" href="{% url 'produto:resumodacompra' %}">
+                    Finalizar compra
+                </a>
+                {% else %}
+                <a class="btn btn-lg btn-block btn-primary" href="{% url 'perfil:criar' %}">
+                    Entrar ou cadastrar e comprar
+                </a>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+
+{% else %}
+
+<div class="row mt-3">
+    <div class="col text-center py-5">
+        <i class="fas fa-shopping-cart fa-3x text-muted mb-3"></i>
+        <h3>Carrinho vazio</h3>
+        <p class="lead">Não há produtos no seu carrinho.</p>
+        <a class="btn btn-primary" href="{% url 'produto:lista' %}">Continuar comprando</a>
+    </div>
+</div>
+
+{% endif %}
+
+{% endblock %}

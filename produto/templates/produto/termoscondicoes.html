@@ -1,0 +1,316 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Termos e Condições | Loja Bm Chova</title>
+    <meta name="description" content="Leia os termos e condições de utilização e de compra da Loja Bm Chova.">
+
+    <link rel="stylesheet" href="{% static 'assets/custom/css/termoscondicoes.css'%}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    {% if config_loja and config_loja.favicon %}
+        <link rel="icon" type="image/x-icon" href="{{ config_loja.favicon.url }}">
+    {% else %}
+        <!-- Favicon padrão caso não tenha nada cadastrado no Admin -->
+        <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
+    {% endif %}
+</head>
+<body class="bg-body-tertiary" data-bs-spy="scroll" data-bs-target="#toc" data-bs-offset="110" tabindex="0">
+
+    <!-- Navbar -->
+    <header class="sticky-top shadow-sm">
+        {% include 'parciais/_nav.html' %}
+    </header>
+
+    <main class="container py-4 py-lg-5">
+
+        <!-- Hero -->
+        <section class="bg-primary text-white rounded-4 p-4 p-lg-5 mb-5">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <span class="badge bg-white text-primary mb-3">
+                        <i class="fas fa-file-contract me-1"></i>Regras da loja
+                    </span>
+                    <h1 class="display-5 fw-bold mb-3">Termos e Condições</h1>
+                    <p class="lead mb-3">
+                        Ao usar o nosso site e fazer compras na Loja BMCHOVA - TÉCNOLOGIA, aceita as condições descritas
+                        neste documento. Leia-as com atenção.
+                    </p>
+                    <p class="small mb-0 text-white-50">Última atualização: 14 de outubro de 2026</p>
+                </div>
+                <div class="col-lg-4 d-none d-lg-flex justify-content-center">
+                    <i class="fas fa-handshake" style="font-size: 7rem; opacity: .25;" aria-hidden="true"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resumo rápido -->
+        <section class="row g-3 g-lg-4 mb-5">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body d-flex gap-3 p-4">
+                        <div class="icon-circle rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center">
+                            <i class="fas fa-tags"></i>
+                        </div>
+                        <div>
+                            <h2 class="h6 fw-bold mb-1">Preços em Kwanzas</h2>
+                            <p class="small text-muted mb-0">Todos os preços incluem os impostos aplicáveis.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body d-flex gap-3 p-4">
+                        <div class="icon-circle rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center">
+                            <i class="fas fa-truck"></i>
+                        </div>
+                        <div>
+                            <h2 class="h6 fw-bold mb-1">Entrega em Angola</h2>
+                            <p class="small text-muted mb-0">Prazos e custos indicados antes de concluir a compra.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body d-flex gap-3 p-4">
+                        <div class="icon-circle rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center">
+                            <i class="fas fa-undo-alt"></i>
+                        </div>
+                        <div>
+                            <h2 class="h6 fw-bold mb-1">Trocas e devoluções</h2>
+                            <p class="small text-muted mb-0">Pode devolver produtos nas condições da nossa política.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="row g-4 g-lg-5">
+
+            <!-- Índice -->
+            <aside class="col-lg-3 d-none d-lg-block">
+                <div class="position-sticky" style="top: 6rem;">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h2 class="h6 text-uppercase text-muted mb-3">Neste documento</h2>
+                            <nav id="toc">
+                                <ul class="list-unstyled small mb-0">
+                                    <li class="mb-2"><a class="toc-link" href="#aceitacao">1. Aceitação dos termos</a></li>
+                                    <li class="mb-2"><a class="toc-link" href="#identificacao">2. Quem somos</a></li>
+                                    <li class="mb-2"><a class="toc-link" href="#conta">3. Conta de utilizador</a></li>
+                                    <li class="mb-2"><a class="toc-link" href="#produtos">4. Produtos e preços</a></li>
+                                    <li class="mb-2"><a class="toc-link" href="#encomendas">5. Encomendas</a></li>
+                                    <li class="mb-2"><a class="toc-link" href="#pagamentos">6. Pagamentos</a></li>
+                                    <li class="mb-2"><a class="toc-link" href="#entregas">7. Entregas</a></li>
+                                    <li class="mb-2"><a class="toc-link" href="#devolucoes">8. Trocas e devoluções</a></li>
+                                    <li class="mb-2"><a class="toc-link" href="#garantia">9. Garantia</a></li>
+                                    <li class="mb-2"><a class="toc-link" href="#propriedade">10. Propriedade intelectual</a></li>
+                                    <li class="mb-2"><a class="toc-link" href="#uso">11. Uso do site</a></li>
+                                    <li class="mb-2"><a class="toc-link" href="#responsabilidade">12. Responsabilidade</a></li>
+                                    <li class="mb-2"><a class="toc-link" href="#privacidade">13. Privacidade</a></li>
+                                    <li class="mb-2"><a class="toc-link" href="#alteracoes">14. Alterações</a></li>
+                                    <li class="mb-2"><a class="toc-link" href="#lei">15. Lei aplicável</a></li>
+                                    <li><a class="toc-link" href="#contacto">16. Contacto</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Conteúdo -->
+            <div class="col-lg-9">
+                <article class="card border-0 shadow-sm">
+                    <div class="card-body p-4 p-lg-5">
+
+                        <section id="aceitacao" class="policy-section mb-5">
+                            <h2 class="h4 fw-bold">1. Aceitação dos termos</h2>
+                            <p class="mb-0">
+                                Ao aceder e usar este site, ou ao criar uma conta e fazer uma encomenda, declara que leu,
+                                compreendeu e aceita estes Termos e Condições. Se não concordar com algum ponto, não deve
+                                usar o site.
+                            </p>
+                        </section>
+
+                        <section id="identificacao" class="policy-section mb-5">
+                            <h2 class="h4 fw-bold">2. Quem somos</h2>
+                            <p class="mb-0">
+                                O site é operado pela <strong>BMCHOVA - TÉCNOLOGIA</strong>, com sede no
+                                <strong>morro bento - kikagil, Luanda, Angola</strong>, NIF <strong>5000506893</strong>,
+                                contactável através dos meios indicados na secção 16.
+                            </p>
+                        </section>
+
+                        <section id="conta" class="policy-section mb-5">
+                            <h2 class="h4 fw-bold">3. Conta de utilizador</h2>
+                            <ul class="mb-0">
+                                <li>Para comprar é necessário criar uma conta com dados verdadeiros, completos e atualizados.</li>
+                                <li>Deve ter pelo menos 18 anos e capacidade legal para celebrar contratos.</li>
+                                <li>É responsável por manter a confidencialidade da sua palavra-passe e por toda a atividade realizada na sua conta.</li>
+                                <li>Pode ser suspensa ou encerrada qualquer conta que forneça dados falsos ou viole estes termos.</li>
+                            </ul>
+                        </section>
+
+                        <section id="produtos" class="policy-section mb-5">
+                            <h2 class="h4 fw-bold">4. Produtos e preços</h2>
+                            <ul class="mb-0">
+                                <li>Fazemos o possível para que fotografias e descrições sejam rigorosas, mas pequenas variações de cor ou aspeto podem existir.</li>
+                                <li>Os preços são indicados em Kwanzas (AOA) e incluem os impostos aplicáveis, salvo indicação em contrário.</li>
+                                <li>Os preços e a disponibilidade podem mudar sem aviso prévio, mas a encomenda já confirmada mantém o preço acordado.</li>
+                                <li>Em caso de erro evidente de preço, reservamo-nos o direito de cancelar a encomenda, avisando-o e reembolsando qualquer valor já pago.</li>
+                                <li>As promoções são válidas enquanto durarem ou até esgotarem os artigos.</li>
+                            </ul>
+                        </section>
+
+                        <section id="encomendas" class="policy-section mb-5">
+                            <h2 class="h4 fw-bold">5. Encomendas</h2>
+                            <p>O processo de compra decorre assim:</p>
+                            <ol>
+                                <li>Escolhe os produtos e adiciona-os ao carrinho.</li>
+                                <li>Confirma os dados de entrega e o método de pagamento.</li>
+                                <li>Recebe um e-mail de confirmação com o resumo da encomenda.</li>
+                            </ol>
+                            <p class="mb-0">
+                                O contrato de compra e venda só se considera concluído quando confirmarmos a encomenda e
+                                existir stock disponível. Se algum artigo estiver esgotado, informaremos e reembolsaremos o valor correspondente.
+                            </p>
+                        </section>
+
+                        <section id="pagamentos" class="policy-section mb-5">
+                            <h2 class="h4 fw-bold">6. Pagamentos</h2>
+                            <p>Aceitamos os seguintes meios de pagamento:</p>
+                            <ul>
+                                <li>Transferência bancária.</li>
+                                <li>Multicaixa / Multicaixa Express.</li>
+                                <li>Pagamento na entrega (onde disponível).</li>
+                            </ul>
+                            <p class="mb-0">
+                                A encomenda só é preparada depois de o pagamento ser confirmado, exceto no pagamento na entrega.
+                                Não guardamos os dados completos do seu cartão bancário.
+                            </p>
+                        </section>
+
+                        <section id="entregas" class="policy-section mb-5">
+                            <h2 class="h4 fw-bold">7. Entregas</h2>
+                            <ul class="mb-0">
+                                <li>Entregamos na morada indicada na encomenda, dentro das zonas de cobertura apresentadas no site.</li>
+                                <li>O prazo e o custo de entrega são mostrados antes de concluir a compra e podem variar consoante a localização.</li>
+                                <li>Os prazos são estimativas e podem ser afetados por fatores fora do nosso controlo.</li>
+                                <li>Deve confirmar o estado da embalagem no ato da entrega e comunicar de imediato qualquer dano.</li>
+                                <li>Se não for possível entregar por ausência ou morada incorreta, poderão ser cobrados custos de nova entrega.</li>
+                            </ul>
+                        </section>
+
+                        <section id="devolucoes" class="policy-section mb-5">
+                            <h2 class="h4 fw-bold">8. Trocas e devoluções</h2>
+                            <p class="mb-0">
+                                Pode pedir a troca ou devolução de um produto dentro de <strong>7 dias</strong> após a receção,
+                                desde que o artigo esteja por usar, na embalagem original e com todos os acessórios.
+                                Consulte a nossa <a href="{% url "produto:trocasdevolucoes_url" %}">Política de Trocas e Devoluções</a> para ver o procedimento completo
+                                e as exceções.
+                            </p>
+                        </section>
+
+                        <section id="garantia" class="policy-section mb-5">
+                            <h2 class="h4 fw-bold">9. Garantia</h2>
+                            <p class="mb-0">
+                                Os produtos beneficiam da garantia legal prevista na lei de defesa do consumidor em vigor
+                                em Angola, bem como da garantia do fabricante, quando existir. A garantia não cobre danos
+                                resultantes de mau uso, desgaste normal, reparações por terceiros não autorizados ou acidentes.
+                            </p>
+                        </section>
+
+                        <section id="propriedade" class="policy-section mb-5">
+                            <h2 class="h4 fw-bold">10. Propriedade intelectual</h2>
+                            <p class="mb-0">
+                                Todo o conteúdo deste site, incluindo logótipos, textos, imagens, design e código, pertence
+                                à Loja BMCHOVA - TÉCNOLOGIA ou aos respetivos titulares e está protegido por lei. É proibido copiar,
+                                reproduzir ou usar este conteúdo para fins comerciais sem autorização escrita.
+                            </p>
+                        </section>
+
+                        <section id="uso" class="policy-section mb-5">
+                            <h2 class="h4 fw-bold">11. Uso do site</h2>
+                            <p>Ao usar o site compromete-se a não:</p>
+                            <ul class="mb-0">
+                                <li>Usar o site para fins ilegais ou fraudulentos.</li>
+                                <li>Tentar aceder sem autorização a contas, sistemas ou dados de outros utilizadores.</li>
+                                <li>Introduzir vírus ou código malicioso, ou tentar prejudicar o funcionamento do site.</li>
+                                <li>Usar meios automáticos para recolher dados ou fazer compras em massa.</li>
+                            </ul>
+                        </section>
+
+                        <section id="responsabilidade" class="policy-section mb-5">
+                            <h2 class="h4 fw-bold">12. Limitação de responsabilidade</h2>
+                            <p class="mb-0">
+                                Fazemos o possível para manter o site disponível e sem erros, mas não garantimos que
+                                funcione de forma ininterrupta. Não somos responsáveis por falhas de internet, de
+                                terceiros ou por casos de força maior. Nada nestes termos exclui direitos que a lei
+                                atribua ao consumidor.
+                            </p>
+                        </section>
+
+                        <section id="privacidade" class="policy-section mb-5">
+                            <h2 class="h4 fw-bold">13. Privacidade e dados pessoais</h2>
+                            <p class="mb-0">
+                                O tratamento dos seus dados pessoais é descrito na nossa
+                                <a href="{% url "produto:politicadeprivacidade_url" %}">Política de Privacidade</a>, que faz parte integrante destes termos.
+                            </p>
+                        </section>
+
+                        <section id="alteracoes" class="policy-section mb-5">
+                            <h2 class="h4 fw-bold">14. Alterações aos termos</h2>
+                            <p class="mb-0">
+                                Podemos atualizar estes termos a qualquer momento. A versão em vigor é sempre a publicada
+                                nesta página, com a respetiva data de atualização. As alterações aplicam-se às encomendas
+                                feitas depois da sua publicação.
+                            </p>
+                        </section>
+
+                        <section id="lei" class="policy-section">
+                            <h2 class="h4 fw-bold">15. Lei aplicável e litígios</h2>
+                            <p class="mb-0">
+                                Estes termos regem-se pela lei angolana. Em caso de litígio, tentaremos primeiro uma
+                                solução amigável. Não sendo possível, é competente o tribunal da comarca de
+                                <strong>Luanda</strong>, sem prejuízo dos direitos que a lei reconheça ao consumidor.
+                            </p>
+                        </section>
+
+                    </div>
+                </article>
+
+                <!-- Contacto -->
+                <section id="contacto" class="policy-section bg-dark text-white rounded-4 p-4 p-lg-5 mt-4">
+                    <h2 class="h4 fw-bold mb-2">16. Contacto</h2>
+                    <p class="text-white-50">Tem dúvidas sobre estes termos? Fale connosco:</p>
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-2"><i class="fas fa-envelope me-2 text-primary-emphasis"></i>marketingbmchova@gmail.com</li>
+                        <li class="mb-2"><i class="fas fa-phone me-2 text-primary-emphasis"></i>+244-937-493-958 / 947-145-957</li>
+                        <li><i class="fas fa-map-marker-alt me-2 text-primary-emphasis"></i>Morro bento - kikagil, Luanda, Angola</li>
+                    </ul>
+                    <a href="mailto:apoio@seudominio.com" class="btn btn-primary">
+                        <i class="fas fa-paper-plane me-2"></i>Enviar mensagem
+                    </a>
+                </section>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-white border-top py-4">
+        {% include 'parciais/_footer.html' %} 
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('ano').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

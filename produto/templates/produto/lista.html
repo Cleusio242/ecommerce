@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% load omfilters %}
+
+{% block titulo %}Produtos | {% endblock %}
+
+
+
+{% block conteudo %}
+
+
+<section class="py-4">
+
+    <!-- Cabeçalho da secção -->
+    <div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2">
+        <div>
+            <h1 class="h3 fw-bold mb-1">Os nossos produtos</h1>
+            {% if request.GET.termo %}
+            <p class="text-muted mb-0">Resultados para "{{ request.GET.termo }}"</p>
+            {% else %}
+            <p class="text-muted mb-0">Escolhe, compra e recebe em casa.</p>
+            {% endif %}
+        </div>
+        {% if produtos.paginator %}
+        <span class="text-muted small">{{ produtos.paginator.count }} produto{{ produtos.paginator.count|pluralize }}</span>
+        {% endif %}
+    </div>
+
+    <!-- Grelha de produtos -->
+    <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3 g-lg-4">
+
+        {% for produto in produtos %}
+        <div class="col">
+            <article class="card product-card h-100">
+
+                <!-- Imagem -->
+                <a href="{% url 'produto:detalhe' produto.slug %}" class="product-img-wrap"
+                    aria-label="Ver {{ produto.nome }}">
+                    {% if produto.imagem %}
+                    <img src="{{ produto.imagem.url }}" alt="{{ produto.nome }}" loading="lazy">
+                    {% else %}
+                    <span class="d-flex h-100 align-items-center justify-content-center text-muted">
+                        <i class="fas fa-image fa-2x" aria-hidden="true"></i>
+                    </span>
+                    {% endif %}
+
+                    {% if produto.preco_marketing_promocional %}
+                    <span class="badge bg-danger position-absolute top-0 start-0 m-2">Promoção</span>
+                    {% endif %}
+                </a>
+
+                <!-- Corpo -->
+                <div class="card-body d-flex flex-column pb-2">
+                    <h2 class="h6 fw-semibold product-title mb-1">
+                        <a href="{% url 'produto:detalhe' produto.slug %}">{{ produto.nome }}</a>
+                    </h2>
+                    <p class="small text-muted product-desc mb-3">{{ produto.descricao_curta }}</p>
+
+                    <div class="mt-auto">
+                        {% if produto.preco_marketing_promocional %}
+                        <span class="product-price text-danger">
+                            {{ produto.preco_marketing_promocional|formata_preco }}
+                        </span>
+                        <span class="text-muted text-decoration-line-through small ms-1">
+                            {{ produto.preco_marketing|formata_preco }}
+                        </span>
+                        {% else %}
+                        <span class="product-price">
+                            {{ produto.preco_marketing|formata_preco }}
+                        </span>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Rodapé -->
+                <div class="card-footer bg-transparent border-0 pt-0 pb-3">
+                    <div class="d-grid">
+                        <a href="{% url 'produto:detalhe' produto.slug %}" class="btn btn-primary">
+                            <i class="fas fa-shopping-cart me-1" aria-hidden="true"></i>
+                            Comprar
+                        </a>
+                    </div>
+                </div>
+
+            </article>
+        </div>
+
+        <!-- Caso não encontre nenhum produto -->
+        {% empty %}
+        <div class="col-12 w-100">
+            <div class="text-center py-5 my-4 bg-light rounded-3">
+                <i class="fas fa-box-open fa-3x text-muted mb-3" aria-hidden="true"></i>
+                <h2 class="h5">Nenhum produto encontrado</h2>
+                <p class="text-muted mb-3">Tenta outro termo de pesquisa ou volta à lista completa.</p>
+                <a href="{% url 'produto:lista' %}" class="btn btn-primary">Ver todos os produtos</a>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <!-- Só exibe a paginação se existirem produtos -->
+    {% if produtos %}
+    <div class="row mt-5">
+        <div class="col">
+            {% include 'parciais/_pagination.html' %}
+        </div>
+    </div>
+    {% endif %}
+
+</section>
+{% endblock %}

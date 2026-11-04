@@ -1,0 +1,287 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Trocas e Devoluções | Loja Bm Chova</title>
+    <meta name="description" content="Saiba como trocar ou devolver um produto na Loja Bm Chova de forma simples e rápida.">
+
+    <link rel="stylesheet" href="{% static 'assets/custom/css/styletrocasdevolucoes.css'%}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+
+    {% if config_loja and config_loja.favicon %}
+        <link rel="icon" type="image/x-icon" href="{{ config_loja.favicon.url }}">
+    {% else %}
+        <!-- Favicon padrão caso não tenha nada cadastrado no Admin -->
+        <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
+    {% endif %}
+
+</head>
+<body class="bg-body-tertiary">
+
+    <!-- Navbar -->
+    <header class="sticky-top shadow-sm">
+        {% include 'parciais/_nav.html' %}
+    </header>
+
+    <main class="container py-4 py-lg-5">
+
+        <!-- Hero -->
+        <section class="bg-primary text-white rounded-4 p-4 p-lg-5 mb-5 text-center position-relative overflow-hidden">
+            <span class="badge bg-white text-primary mb-3">Compra sem preocupações</span>
+            <h1 class="display-5 fw-bold mb-3">Trocas e Devoluções</h1>
+            <p class="lead mb-4 mx-auto" style="max-width: 40rem;">
+                Não ficou satisfeito com a sua compra? Trocar ou devolver um produto na Loja BMCHOVA - TÉCNOLOGIA é simples e rápido.
+            </p>
+            <a href="#como-funciona" class="btn btn-light btn-lg px-4">
+                Ver como funciona <i class="fas fa-arrow-down ms-2"></i>
+            </a>
+        </section>
+
+        <!-- Destaques -->
+        <section class="row g-3 g-lg-4 mb-5">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm text-center">
+                    <div class="card-body p-4">
+                        <div class="icon-circle rounded-circle bg-primary-subtle text-primary d-inline-flex align-items-center justify-content-center mb-3">
+                            <i class="fas fa-calendar-check fa-lg"></i>
+                        </div>
+                        <h2 class="h5 fw-bold">7 dias para decidir</h2>
+                        <p class="text-muted mb-0">Conta a partir da data em que recebe a encomenda.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm text-center">
+                    <div class="card-body p-4">
+                        <div class="icon-circle rounded-circle bg-primary-subtle text-primary d-inline-flex align-items-center justify-content-center mb-3">
+                            <i class="fas fa-box-open fa-lg"></i>
+                        </div>
+                        <h2 class="h5 fw-bold">Produto como novo</h2>
+                        <p class="text-muted mb-0">Sem uso, na embalagem original e com todos os acessórios.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm text-center">
+                    <div class="card-body p-4">
+                        <div class="icon-circle rounded-circle bg-primary-subtle text-primary d-inline-flex align-items-center justify-content-center mb-3">
+                            <i class="fas fa-undo-alt fa-lg"></i>
+                        </div>
+                        <h2 class="h5 fw-bold">Troca ou reembolso</h2>
+                        <p class="text-muted mb-0">Escolha entre trocar por outro artigo ou receber o valor pago.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Passo a passo -->
+        <section id="como-funciona" class="mb-5">
+            <h2 class="h3 fw-bold text-center mb-4">Como pedir uma troca ou devolução</h2>
+            <div class="row g-4">
+                <div class="col-sm-6 col-lg-3 step-line text-center">
+                    <div class="step-circle rounded-circle bg-primary text-white fw-bold d-inline-flex align-items-center justify-content-center mb-3 position-relative">1</div>
+                    <h3 class="h6 fw-bold">Contacte-nos</h3>
+                    <p class="small text-muted mb-0">Dentro do prazo, indique o número do pedido e o motivo por e-mail, telefone ou WhatsApp.</p>
+                </div>
+                <div class="col-sm-6 col-lg-3 step-line text-center">
+                    <div class="step-circle rounded-circle bg-primary text-white fw-bold d-inline-flex align-items-center justify-content-center mb-3 position-relative">2</div>
+                    <h3 class="h6 fw-bold">Aguarde a aprovação</h3>
+                    <p class="small text-muted mb-0">Analisamos o pedido e respondemos em até 2 dias úteis com as instruções.</p>
+                </div>
+                <div class="col-sm-6 col-lg-3 step-line text-center">
+                    <div class="step-circle rounded-circle bg-primary text-white fw-bold d-inline-flex align-items-center justify-content-center mb-3 position-relative">3</div>
+                    <h3 class="h6 fw-bold">Envie o produto</h3>
+                    <p class="small text-muted mb-0">Embale bem o artigo, com acessórios e fatura, e entregue-o ou envie-o como combinado.</p>
+                </div>
+                <div class="col-sm-6 col-lg-3 step-line text-center">
+                    <div class="step-circle rounded-circle bg-primary text-white fw-bold d-inline-flex align-items-center justify-content-center mb-3 position-relative">4</div>
+                    <h3 class="h6 fw-bold">Receba a solução</h3>
+                    <p class="small text-muted mb-0">Depois de verificarmos o artigo, enviamos a troca ou processamos o reembolso.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Aceitamos / Não aceitamos -->
+        <section class="row g-3 g-lg-4 mb-5">
+            <div class="col-lg-6">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-header bg-success text-white fw-bold py-3">
+                        <i class="fas fa-check-circle me-2"></i>Aceitamos devolução quando
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item py-3"><i class="fas fa-check text-success me-2"></i>O produto chegou com defeito ou danificado.</li>
+                        <li class="list-group-item py-3"><i class="fas fa-check text-success me-2"></i>Recebeu um artigo diferente do que encomendou.</li>
+                        <li class="list-group-item py-3"><i class="fas fa-check text-success me-2"></i>O produto não corresponde à descrição do site.</li>
+                        <li class="list-group-item py-3"><i class="fas fa-check text-success me-2"></i>Mudou de ideias, dentro do prazo e com o artigo por usar.</li>
+                        <li class="list-group-item py-3"><i class="fas fa-check text-success me-2"></i>O tamanho ou a cor não servem (troca sujeita a stock).</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-header bg-danger text-white fw-bold py-3">
+                        <i class="fas fa-times-circle me-2"></i>Não aceitamos devolução quando
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        <li class="list-group-item py-3"><i class="fas fa-times text-danger me-2"></i>O prazo de 7 dias já terminou.</li>
+                        <li class="list-group-item py-3"><i class="fas fa-times text-danger me-2"></i>O produto foi usado, lavado ou danificado por mau uso.</li>
+                        <li class="list-group-item py-3"><i class="fas fa-times text-danger me-2"></i>Faltam a embalagem original, etiquetas ou acessórios.</li>
+                        <li class="list-group-item py-3"><i class="fas fa-times text-danger me-2"></i>Artigos de higiene pessoal ou personalizados, depois de abertos.</li>
+                        <li class="list-group-item py-3"><i class="fas fa-times text-danger me-2"></i>Não é possível apresentar a fatura ou o número do pedido.</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Reembolsos -->
+        <section class="mb-5">
+            <h2 class="h3 fw-bold mb-3">Reembolsos</h2>
+            <p class="text-muted">
+                Depois de recebermos e verificarmos o produto, o reembolso é feito pelo mesmo meio de pagamento
+                usado na compra, sempre que possível.
+            </p>
+            <div class="card border-0 shadow-sm">
+                <div class="table-responsive">
+                    <table class="table align-middle mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th scope="col" class="ps-4">Forma de pagamento</th>
+                                <th scope="col">Como reembolsamos</th>
+                                <th scope="col">Prazo estimado</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="ps-4">Transferência bancária</td>
+                                <td>Transferência para a conta indicada</td>
+                                <td>Até 7 dias úteis</td>
+                            </tr>
+                            <tr>
+                                <td class="ps-4">Multicaixa / Multicaixa Express</td>
+                                <td>Estorno ou transferência</td>
+                                <td>Até 7 dias úteis</td>
+                            </tr>
+                            <tr>
+                                <td class="ps-4">Pagamento na entrega</td>
+                                <td>Transferência para a conta indicada</td>
+                                <td>Até 7 dias úteis</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+            <div class="alert alert-info d-flex align-items-start mt-3 mb-0" role="note">
+                <i class="fas fa-info-circle mt-1 me-2"></i>
+                <div>
+                    Os custos de envio da devolução ficam a cargo da loja quando o motivo é defeito, dano ou erro nosso.
+                    Nos restantes casos, o transporte é por conta do cliente.
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ -->
+        <section class="mb-5">
+            <h2 class="h3 fw-bold mb-3">Perguntas frequentes</h2>
+            <div class="accordion shadow-sm" id="faqTrocas">
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq1" aria-expanded="true" aria-controls="faq1">
+                            Posso trocar por outro produto de valor diferente?
+                        </button>
+                    </h3>
+                    <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#faqTrocas">
+                        <div class="accordion-body text-muted">
+                            Sim. Se o novo artigo for mais caro, paga a diferença. Se for mais barato, devolvemos o valor em excesso.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                            Recebi o produto danificado. O que devo fazer?
+                        </button>
+                    </h3>
+                    <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqTrocas">
+                        <div class="accordion-body text-muted">
+                            Contacte-nos o mais depressa possível, com fotografias do artigo e da embalagem.
+                            Tratamos da troca ou do reembolso sem custos para si.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                            Onde vejo o número do meu pedido?
+                        </button>
+                    </h3>
+                    <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqTrocas">
+                        <div class="accordion-body text-muted">
+                            Inicie sessão e abra <strong>Conta &gt; Meus pedidos</strong>. O número aparece em cada
+                            encomenda e também no e-mail de confirmação.
+                        </div>
+                    </div>
+                </div>
+
+                <div class="accordion-item">
+                    <h3 class="accordion-header">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                            data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+                            Os artigos em promoção também podem ser devolvidos?
+                        </button>
+                    </h3>
+                    <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqTrocas">
+                        <div class="accordion-body text-muted">
+                            Sim, desde que cumpram as mesmas condições. O reembolso corresponde ao valor efetivamente pago.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Contacto -->
+        <section id="contacto" class="bg-dark text-white rounded-4 p-4 p-lg-5">
+            <div class="row align-items-center g-3">
+                <div class="col-lg-7">
+                    <h2 class="h4 fw-bold mb-2">Precisa de ajuda com a sua encomenda?</h2>
+                    <p class="mb-0 text-white-50">
+                        A nossa equipa responde de segunda a sexta e está pronta para o ajudar.
+                    </p>
+                </div>
+                <div class="col-lg-5">
+                    <div class="d-grid gap-2 d-sm-flex justify-content-lg-end">
+                        <a href="mailto:apoio@seudominio.com" class="btn btn-primary">
+                            <i class="fas fa-envelope me-2"></i>Enviar e-mail
+                        </a>
+                        <a href="https://wa.me/244000000000" class="btn btn-outline-light" target="_blank" rel="noopener">
+                            <i class="fab fa-whatsapp me-2"></i>WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-white border-top py-4">
+        {% include 'parciais/_footer.html' %}
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('ano').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

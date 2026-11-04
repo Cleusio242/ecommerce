@@ -1,0 +1,308 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Política de Privacidade | Loja Bm Chova</title>
+    <meta name="description" content="Saiba como a Loja Bm Chova recolhe, usa e protege os seus dados pessoais.">
+
+    <link rel="stylesheet" href="{% static 'assets/custom/css/stylepoliticadeprivacidade.css'%}">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    {% if config_loja and config_loja.favicon %}
+        <link rel="icon" type="image/x-icon" href="{{ config_loja.favicon.url }}">
+    {% else %}
+        <!-- Favicon padrão caso não tenha nada cadastrado no Admin -->
+        <link rel="icon" type="image/x-icon" href="{% static 'images/favicon.ico' %}">
+    {% endif %}
+
+</head>
+<body class="bg-body-tertiary" data-bs-spy="scroll" data-bs-target="#toc" data-bs-offset="110" tabindex="0">
+
+    <!-- Navbar -->
+    <header class="sticky-top shadow-sm">
+        {% include 'parciais/_nav.html' %}
+    </header>
+
+    <main class="container py-4 py-lg-5">
+
+        <!-- Hero -->
+        <section class="bg-primary text-white rounded-4 p-4 p-lg-5 mb-5">
+            <div class="row align-items-center g-4">
+                <div class="col-lg-8">
+                    <span class="badge bg-white text-primary mb-3">
+                        <i class="fas fa-shield-alt me-1"></i>A sua privacidade
+                    </span>
+                    <h1 class="display-5 fw-bold mb-3">Política de Privacidade</h1>
+                    <p class="lead mb-3">
+                        Explicamos de forma simples que dados recolhemos, porquê, como os protegemos e como
+                        pode exercer os seus direitos.
+                    </p>
+                    <p class="small mb-0 text-white-50">Última atualização: 14 de outubro de 2026</p>
+                </div>
+                <div class="col-lg-4 d-none d-lg-flex justify-content-center">
+                    <i class="fas fa-user-shield" style="font-size: 7rem; opacity: .25;" aria-hidden="true"></i>
+                </div>
+            </div>
+        </section>
+
+        <!-- Resumo rápido -->
+        <section class="row g-3 g-lg-4 mb-5">
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body d-flex gap-3 p-4">
+                        <div class="icon-circle rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center">
+                            <i class="fas fa-database"></i>
+                        </div>
+                        <div>
+                            <h2 class="h6 fw-bold mb-1">Só o necessário</h2>
+                            <p class="small text-muted mb-0">Recolhemos apenas os dados precisos para tratar da sua encomenda.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body d-flex gap-3 p-4">
+                        <div class="icon-circle rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center">
+                            <i class="fas fa-ban"></i>
+                        </div>
+                        <div>
+                            <h2 class="h6 fw-bold mb-1">Nunca vendemos</h2>
+                            <p class="small text-muted mb-0">Os seus dados pessoais não são vendidos a terceiros.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card h-100 border-0 shadow-sm">
+                    <div class="card-body d-flex gap-3 p-4">
+                        <div class="icon-circle rounded-circle bg-primary-subtle text-primary d-flex align-items-center justify-content-center">
+                            <i class="fas fa-sliders-h"></i>
+                        </div>
+                        <div>
+                            <h2 class="h6 fw-bold mb-1">Você controla</h2>
+                            <p class="small text-muted mb-0">Pode aceder, corrigir ou pedir a eliminação dos seus dados.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="row g-4 g-lg-5">
+
+            <!-- Índice -->
+            <aside class="col-lg-3 d-none d-lg-block">
+                <div class="position-sticky" style="top: 6rem;">
+                    <div class="card border-0 shadow-sm">
+                        <div class="card-body">
+                            <h2 class="h6 text-uppercase text-muted mb-3">Neste documento</h2>
+                            <nav id="toc">
+                                <ul class="list-unstyled small mb-0">
+                                    <li class="mb-2"><a class="toc-link" href="#responsavel">1. Quem somos</a></li>
+                                    <li class="mb-2"><a class="toc-link" href="#dados">2. Dados que recolhemos</a></li>
+                                    <li class="mb-2"><a class="toc-link" href="#finalidades">3. Para que usamos os dados</a></li>
+                                    <li class="mb-2"><a class="toc-link" href="#partilha">4. Partilha de dados</a></li>
+                                    <li class="mb-2"><a class="toc-link" href="#cookies">5. Cookies e sessão</a></li>
+                                    <li class="mb-2"><a class="toc-link" href="#conservacao">6. Conservação</a></li>
+                                    <li class="mb-2"><a class="toc-link" href="#direitos">7. Os seus direitos</a></li>
+                                    <li class="mb-2"><a class="toc-link" href="#seguranca">8. Segurança</a></li>
+                                    <li class="mb-2"><a class="toc-link" href="#menores">9. Menores de idade</a></li>
+                                    <li class="mb-2"><a class="toc-link" href="#alteracoes">10. Alterações</a></li>
+                                    <li><a class="toc-link" href="#contacto">11. Contacto</a></li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Conteúdo -->
+            <div class="col-lg-9">
+                <article class="card border-0 shadow-sm">
+                    <div class="card-body p-4 p-lg-5">
+
+                        <section id="responsavel" class="policy-section mb-5">
+                            <h2 class="h4 fw-bold">1. Quem somos</h2>
+                            <p class="mb-0">
+                                A <strong>BMCHOVA - TÉCNOLOGIA</strong> é uma loja virtual com sede em
+                                <strong>morro bento - kikagil, Luanda, Angola</strong>, NIF <strong>5000506893</strong>,
+                                responsável pelo tratamento dos dados pessoais recolhidos neste site, em conformidade com a
+                                Lei n.º 22/11, de 17 de junho (Lei da Proteção de Dados Pessoais) e demais legislação
+                                aplicável em Angola.
+                            </p>
+                        </section>
+
+                        <section id="dados" class="policy-section mb-5">
+                            <h2 class="h4 fw-bold">2. Dados que recolhemos</h2>
+                            <p>Recolhemos apenas os dados necessários para lhe prestar o serviço:</p>
+                            <ul>
+                                <li><strong>Dados de conta:</strong> nome, apelido, nome de utilizador, e-mail e palavra-passe (guardada de forma cifrada).</li>
+                                <li><strong>Dados de entrega e faturação:</strong> morada, cidade, província, telefone e, quando necessário, NIF.</li>
+                                <li><strong>Dados de encomenda:</strong> produtos adquiridos, quantidades, valores, estado e histórico dos pedidos.</li>
+                                <li><strong>Dados de navegação:</strong> endereço IP, tipo de dispositivo e navegador, páginas visitadas e termos pesquisados.</li>
+                                <li><strong>Comunicações:</strong> mensagens que nos envie por e-mail, telefone ou formulário de contacto.</li>
+                            </ul>
+                            <p class="mb-0">
+                                Não recolhemos nem guardamos os dados completos do seu cartão bancário. Os pagamentos são
+                                processados por entidades de pagamento externas.
+                            </p>
+                        </section>
+
+                        <section id="finalidades" class="policy-section mb-5">
+                            <h2 class="h4 fw-bold">3. Para que usamos os seus dados</h2>
+                            <div class="table-responsive">
+                                <table class="table table-bordered align-middle">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th scope="col">Finalidade</th>
+                                            <th scope="col">Fundamento</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr><td>Criar e gerir a sua conta</td><td>Execução do contrato</td></tr>
+                                        <tr><td>Processar, entregar e dar suporte às encomendas</td><td>Execução do contrato</td></tr>
+                                        <tr><td>Emitir faturas e cumprir obrigações fiscais e contabilísticas</td><td>Obrigação legal</td></tr>
+                                        <tr><td>Responder a pedidos de apoio e reclamações</td><td>Execução do contrato / interesse legítimo</td></tr>
+                                        <tr><td>Prevenir fraude e garantir a segurança do site</td><td>Interesse legítimo</td></tr>
+                                        <tr><td>Enviar promoções e novidades por e-mail</td><td>Consentimento (pode retirá-lo a qualquer momento)</td></tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <p class="mb-0">Não vendemos os seus dados pessoais a terceiros.</p>
+                        </section>
+
+                        <section id="partilha" class="policy-section mb-5">
+                            <h2 class="h4 fw-bold">4. Partilha de dados</h2>
+                            <p>Os seus dados só são partilhados quando necessário e na medida do indispensável, com:</p>
+                            <ul class="mb-0">
+                                <li><strong>Transportadoras e serviços de entrega</strong>, para levar a encomenda até si.</li>
+                                <li><strong>Entidades de pagamento</strong> e instituições bancárias, para processar o pagamento.</li>
+                                <li><strong>Prestadores técnicos</strong> (alojamento do site, envio de e-mails), que atuam em nosso nome e sob as nossas instruções.</li>
+                                <li><strong>Autoridades públicas</strong>, quando a lei o exigir.</li>
+                            </ul>
+                        </section>
+
+                        <section id="cookies" class="policy-section mb-5">
+                            <h2 class="h4 fw-bold">5. Cookies e sessão</h2>
+                            <p>Este site utiliza cookies e tecnologias semelhantes para funcionar corretamente:</p>
+                            <ul>
+                                <li><strong>Essenciais:</strong> mantêm a sua sessão iniciada e guardam o conteúdo do seu carrinho enquanto navega. Sem eles, a loja não funciona.</li>
+                                <li><strong>De segurança:</strong> protegem formulários e a sua conta contra pedidos fraudulentos.</li>
+                                <li><strong>Analíticos (se aplicável):</strong> ajudam-nos a perceber como o site é usado, para o melhorar.</li>
+                            </ul>
+                            <p class="mb-0">
+                                Pode apagar ou bloquear cookies nas definições do seu navegador, mas algumas funcionalidades,
+                                como o carrinho de compras, podem deixar de funcionar.
+                            </p>
+                        </section>
+
+                        <section id="conservacao" class="policy-section mb-5">
+                            <h2 class="h4 fw-bold">6. Durante quanto tempo guardamos os dados</h2>
+                            <p class="mb-0">
+                                Guardamos os dados da sua conta enquanto esta estiver ativa. Os dados de encomendas e
+                                faturação são conservados pelo período exigido pela lei fiscal e comercial. Depois disso,
+                                são eliminados ou anonimizados. Os dados usados para marketing são mantidos até retirar o
+                                seu consentimento.
+                            </p>
+                        </section>
+
+                        <section id="direitos" class="policy-section mb-5">
+                            <h2 class="h4 fw-bold">7. Os seus direitos</h2>
+                            <p>Enquanto titular dos dados, tem direito a:</p>
+                            <div class="row g-3 mb-3">
+                                <div class="col-sm-6">
+                                    <div class="border rounded-3 p-3 h-100">
+                                        <i class="fas fa-eye text-primary me-2"></i><strong>Acesso</strong>
+                                        <p class="small text-muted mb-0 mt-1">Saber que dados temos sobre si.</p>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="border rounded-3 p-3 h-100">
+                                        <i class="fas fa-pen text-primary me-2"></i><strong>Retificação</strong>
+                                        <p class="small text-muted mb-0 mt-1">Corrigir dados incorretos ou desatualizados, em <em>Conta &gt; Atualizar meus dados</em>.</p>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="border rounded-3 p-3 h-100">
+                                        <i class="fas fa-trash-alt text-primary me-2"></i><strong>Eliminação</strong>
+                                        <p class="small text-muted mb-0 mt-1">Pedir a remoção dos dados, quando não exista motivo legal para os conservar.</p>
+                                    </div>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="border rounded-3 p-3 h-100">
+                                        <i class="fas fa-hand-paper text-primary me-2"></i><strong>Oposição</strong>
+                                        <p class="small text-muted mb-0 mt-1">Opor-se ao tratamento, nomeadamente para fins de marketing.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <p class="mb-0">
+                                Pode ainda retirar o seu consentimento a qualquer momento. Para exercer estes direitos,
+                                contacte-nos através dos meios indicados na secção 11. Se considerar que os seus direitos
+                                não foram respeitados, pode apresentar reclamação à
+                                <strong>Agência de Proteção de Dados (APD)</strong> de Angola.
+                            </p>
+                        </section>
+
+                        <section id="seguranca" class="policy-section mb-5">
+                            <h2 class="h4 fw-bold">8. Segurança</h2>
+                            <p class="mb-0">
+                                Adotamos medidas técnicas e organizativas adequadas para proteger os seus dados contra
+                                acesso não autorizado, perda ou alteração, incluindo ligação cifrada (HTTPS), palavras-passe
+                                guardadas de forma cifrada e acesso restrito aos dados. Nenhum sistema é totalmente
+                                infalível, por isso recomendamos que use uma palavra-passe forte e não a partilhe com ninguém.
+                            </p>
+                        </section>
+
+                        <section id="menores" class="policy-section mb-5">
+                            <h2 class="h4 fw-bold">9. Menores de idade</h2>
+                            <p class="mb-0">
+                                Este site não se destina a menores de 18 anos. Não recolhemos intencionalmente dados de
+                                menores. Se tiver conhecimento de que um menor nos forneceu dados, contacte-nos para os eliminarmos.
+                            </p>
+                        </section>
+
+                        <section id="alteracoes" class="policy-section">
+                            <h2 class="h4 fw-bold">10. Alterações a esta política</h2>
+                            <p class="mb-0">
+                                Podemos atualizar esta política para refletir mudanças legais ou no funcionamento da loja.
+                                Quando isso acontecer, alteramos a data de "Última atualização" no topo desta página. Em caso
+                                de alterações importantes, avisaremos por e-mail ou através do site.
+                            </p>
+                        </section>
+
+                    </div>
+                </article>
+
+                <!-- Contacto -->
+                <section id="contacto" class="policy-section bg-dark text-white rounded-4 p-4 p-lg-5 mt-4">
+                    <h2 class="h4 fw-bold mb-2">11. Contacto</h2>
+                    <p class="text-white-50">Para qualquer questão sobre privacidade ou para exercer os seus direitos:</p>
+                    <ul class="list-unstyled mb-4">
+                        <li class="mb-2"><i class="fas fa-envelope me-2 text-primary-emphasis"></i>marketingbmchova@gmail.com</li>
+                        <li class="mb-2"><i class="fas fa-phone me-2 text-primary-emphasis"></i>+244-937-493-958 / 947-145-957</li>
+                        <li><i class="fas fa-map-marker-alt me-2 text-primary-emphasis"></i>Morro bento - kikagil, Luanda, Angola</li>
+                    </ul>
+                    <a href="mailto:privacidade@seudominio.com" class="btn btn-primary">
+                        <i class="fas fa-paper-plane me-2"></i>Enviar pedido
+                    </a>
+                </section>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Rodapé -->
+    <footer class="bg-white border-top py-4">
+        {% include 'parciais/_footer.html' %}
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.getElementById('ano').textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+{% extends 'base.html' %}
+{% load omfilters %}
+
+{% block titulo %}Página Inicial | {% endblock %}
+
+{% comment %}
+Variáveis de contexto esperadas (todas opcionais — as secções escondem-se se vazias):
+  destaques  -> queryset de produtos em destaque (usado no hero)
+  promocoes  -> queryset de produtos com preco_marketing_promocional
+  novidades  -> queryset dos produtos mais recentes
+  categorias -> queryset de categorias (nome, slug, imagem opcional)
+{% endcomment %}
+
+{% block carousel %}
+    {% include 'parciais/_carousel.html' %}
+{% endblock %}
+
+{% block conteudo %}
+
+
+<!-- ============ HERO ============ -->
+<section class="pt-4">
+    <div class="home-hero p-4 p-lg-5">
+        <div class="row align-items-center g-4">
+            <div class="col-lg-6">
+                <h1 class="mb-3">Tudo o que precisas, entregue em casa.</h1>
+                <p class="lead mb-4">Compara, escolhe e compra em poucos cliques. Novidades e preços especiais todas as semanas.</p>
+                <div class="d-flex flex-wrap gap-2">
+                    <a href="{% url 'produto:lista' %}" class="btn  btn-lg px-4">Ver produtos</a>
+                    {% if promocoes %}
+                    <a href="#promocoes" class="btn btn-ghost btn-lg px-4">Ver promoções</a>
+                    {% endif %}
+                </div>
+
+                <form action="{% url 'produto:busca' %}" method="get" class="mt-4" role="search" style="max-width: 460px;">
+                    <div class="input-group">
+                        <input type="search" name="termo" class="form-control border-0" placeholder="O que procuras?"
+                            aria-label="Pesquisar produtos">
+                        <button class="btn btn-sun" type="submit" aria-label="Pesquisar">
+                            <i class="fas fa-search" aria-hidden="true"></i>
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <div class="col-lg-6">
+                {% if destaques %}
+                <div class="hero-mosaic">
+                    {% for produto in destaques|slice:":3" %}
+                    <a href="{% url 'produto:detalhe' produto.slug %}" aria-label="Ver {{ produto.nome }}">
+                        {% if produto.imagem %}<img src="{{ produto.imagem.url }}" alt="{{ produto.nome }}">{% endif %}
+                        <span>{{ produto.nome|truncatechars:22 }}</span>
+                    </a>
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ============ BENEFÍCIOS ============ -->
+<section class="py-4">
+    <div class="row g-3 row-cols-1 row-cols-sm-2 row-cols-lg-4">
+        <div class="col"><div class="perk"><i class="fas fa-truck" aria-hidden="true"></i>
+            <div><strong class="d-block">Entrega ao domicílio</strong><small class="text-muted">Recebes onde estiveres</small></div></div></div>
+        <div class="col"><div class="perk"><i class="fas fa-shield-alt" aria-hidden="true"></i>
+            <div><strong class="d-block">Compra segura</strong><small class="text-muted">Os teus dados protegidos</small></div></div></div>
+        <div class="col"><div class="perk"><i class="fas fa-undo" aria-hidden="true"></i>
+            <div><strong class="d-block">Trocas fáceis</strong><small class="text-muted">Se não servir, resolvemos</small></div></div></div>
+        <div class="col"><div class="perk"><i class="fas fa-headset" aria-hidden="true"></i>
+            <div><strong class="d-block">Apoio ao cliente</strong><small class="text-muted">Fale conosco em qualquer momento</small></div></div></div>
+    </div>
+</section>
+
+<!-- ============ CATEGORIAS ============ -->
+{% if categorias %}
+<section class="py-4">
+    <div class="sec-head">
+        <h2 class="h3">Compra por categoria</h2>
+    </div>
+    <div class="row row-cols-2 row-cols-md-3 row-cols-xl-6 g-3">
+        {% for categoria in categorias %}
+        <div class="col">
+            <a href="{% url 'produto:lista' %}?categoria={{ categoria.slug }}" class="cat-tile">
+                {% if categoria.imagem %}
+                <img src="{{ categoria.imagem.url }}" alt="" loading="lazy">
+                <span class="cat-name">{{ categoria.nome }}</span>
+                {% else %}
+                <span class="cat-fallback">{{ categoria.nome }}</span>
+                {% endif %}
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- ============ PROMOÇÕES ============ -->
+{% if promocoes %}
+<section class="py-4" id="promocoes">
+    <div class="promo-band p-4 p-lg-5">
+        <div class="sec-head">
+            <div>
+                <h2 class="h3">Preços em promoção</h2>
+                <p class="mb-0">Por tempo limitado, enquanto houver stock.</p>
+            </div>
+            <a href="{% url 'produto:lista' %}" class="btn btn-dark btn-sm">Ver todos</a>
+        </div>
+        <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3">
+            {% for produto in promocoes|slice:":4" %}
+            <div class="col">{% include 'parciais/_product_card.html' with produto=produto %}</div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+{% endif %}
+
+<!-- ============ NOVIDADES ============ -->
+<section class="py-4">
+    <div class="sec-head">
+        <h2 class="h3">Acabou de chegar</h2>
+        <a href="{% url 'produto:lista' %}" class="fw-semibold text-decoration-none">Ver todos os produtos</a>
+    </div>
+
+    <div class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3 g-lg-4">
+        {% for produto in novidades|slice:":8" %}
+        <div class="col">{% include 'parciais/_product_card.html' with produto=produto %}</div>
+        {% empty %}
+        <div class="col-12 w-100">
+            <div class="text-center py-5 bg-light rounded-3">
+                <i class="fas fa-box-open fa-3x text-muted mb-3" aria-hidden="true"></i>
+                <h3 class="h5">Ainda não há produtos</h3>
+                <p class="text-muted mb-0">Volta em breve, estamos a preparar novidades.</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<!-- ============ NEWSLETTER ============ -->
+<section class="py-4 mb-4">
+    <div class="news-box p-4 p-lg-5">
+        <div class="row align-items-center g-3">
+            <div class="col-lg-6">
+                <h2 class="h4 fw-bold mb-1">Recebe as ofertas primeiro</h2>
+                <p class="text-muted mb-0">Um email por semana, só com o que vale a pena.</p>
+            </div>
+            <div class="col-lg-6">
+                <form method="post" action="#" class="d-flex gap-2 flex-wrap">
+                    {% csrf_token %}
+                    <label for="news-email" class="visually-hidden">O teu email</label>
+                    <input id="news-email" type="email" name="email" class="form-control flex-grow-1" placeholder="O teu email" required>
+                    <button type="submit" class="btn btn-primary px-4">Subscrever</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
