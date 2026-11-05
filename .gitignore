@@ -4,8 +4,9 @@
 *.pyc
 __pycache__
 db.sqlite3
-media/
-loja/local_settings.py
+/media/
+/static/
+project/local_settings.py
 
 # Backup files # 
 *.bak 
