@@ -1,13 +1,18 @@
 from django.shortcuts import redirect, reverse
 from django.views.generic import ListView, DetailView
 from django.views import View
-# from django.http import HttpResponse
+from django.http import HttpResponse
 from django.contrib import messages
 
 from produto.models import Variacao
 from .models import Pedido, ItemPedido
 
 from utils import utils
+
+from django.template.loader import get_template
+from xhtml2pdf import pisa
+
+from .utils import link_callback
 
 
 class DispatchLoginRequiredMixin(View):
@@ -138,3 +143,34 @@ class Lista(DispatchLoginRequiredMixin, ListView):
     template_name = 'pedido/lista.html'
     paginate_by = 10
     ordering = ['-id']
+
+
+
+
+class PedidoPDF(DispatchLoginRequiredMixin, DetailView):
+    model = Pedido
+    pk_url_kwarg = 'pk'
+    context_object_name = 'pedido'
+
+    def render_to_response(self, context, **response_kwargs):
+        pedido = context['pedido']
+
+        html = get_template('pedido/pedido_pdf.html').render(
+            context, request=self.request
+        )
+
+        response = HttpResponse(content_type='application/pdf')
+        response['Content-Disposition'] = (
+            f'attachment; filename="pedido-{pedido.id}.pdf"'
+        )
+
+        resultado = pisa.CreatePDF(
+            html,
+            dest=response,
+            encoding='UTF-8',
+            link_callback=link_callback,
+        )
+        if resultado.err:
+            return HttpResponse('Erro ao gerar o PDF.', status=500)
+
+        return response

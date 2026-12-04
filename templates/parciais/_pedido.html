@@ -51,6 +51,10 @@
                 </tr>
                 {% endfor %}
 
+                <a class="btn btn-outline-secondary mt-3" href="{% url 'pedido:pdf' pedido.pk %}">
+                    <i class="fas fa-file-pdf mr-1"></i> Baixar PDF do pedido
+                </a>
+
             </table>
         </div>
     </div>

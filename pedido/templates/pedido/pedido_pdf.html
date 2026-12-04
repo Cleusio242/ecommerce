@@ -1,0 +1,73 @@
+{% load static %}
+{% load omfilters %}
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="utf-8">
+    <style>
+        @page { size: A4; margin: 2cm; }
+        body { font-family: Helvetica, Arial, sans-serif; font-size: 11pt; color: #222; }
+        h1 { font-size: 20pt; margin-bottom: 0; }
+        h2 { font-size: 13pt; margin-top: 18pt; border-bottom: 1px solid #ccc; padding-bottom: 3pt; }
+        .muted { color: #777; font-size: 9pt; }
+        table { width: 100%; border-collapse: collapse; }
+        th { text-align: left; background: #f1f3f5; padding: 5pt; font-size: 9pt; }
+        td { padding: 5pt; border-bottom: 1px solid #e5e5e5; vertical-align: middle; }
+        .right { text-align: right; }
+        .img { width: 45px; height: 45px; }
+        .total { font-size: 14pt; font-weight: bold; text-align: right; margin-top: 12pt; }
+    </style>
+</head>
+<body>
+    <h1>Pedido nº {{ pedido.id }}</h1>
+    <p class="muted">Emitido em {% now "d/m/Y H:i" %}</p>
+
+    <h2>Informações do pedido</h2>
+    <table>
+        <tr>
+            <td><b>Número:</b> {{ pedido.id }}</td>
+            <td><b>Status:</b> {{ pedido.get_status_display }}</td>
+        </tr>
+        <tr>
+            <td><b>Qtd. de itens:</b> {{ pedido.qtd_total }}</td>
+            <td><b>Total a pagar:</b> {{ pedido.total|formata_preco }}</td>
+        </tr>
+    </table>
+
+    <h2>Produtos</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Imagem</th>
+                <th>Produto</th>
+                <th>Variação</th>
+                <th class="right">Qtd.</th>
+                <th class="right">Total</th>
+            </tr>
+        </thead>
+        <tbody>
+        {% for linha in pedido.itempedido_set.all %}
+            <tr>
+                <td>
+                    {% if linha.imagem %}
+                        <img class="img" src="{% get_media_prefix %}{{ linha.imagem }}">
+                    {% endif %}
+                </td>
+                <td>{{ linha.produto }}</td>
+                <td>{{ linha.variacao }}</td>
+                <td class="right">{{ linha.quantidade }}</td>
+                <td class="right">
+                    {% if linha.preco_promocional %}
+                        {{ linha.preco_promocional|formata_preco }}
+                    {% else %}
+                        {{ linha.preco|formata_preco }}
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+
+    <p class="total">Total: {{ pedido.total|formata_preco }}</p>
+</body>
+</html>
