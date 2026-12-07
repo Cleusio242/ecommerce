@@ -141,18 +141,35 @@ Variáveis de contexto esperadas (todas opcionais — as secções escondem-se s
 <!-- ============ NEWSLETTER ============ -->
 <section class="py-4 mb-4">
     <div class="news-box p-4 p-lg-5">
-        <div class="row align-items-center g-3">
-            <div class="col-lg-6">
-                <h2 class="h4 fw-bold mb-1">Recebe as ofertas primeiro</h2>
-                <p class="text-muted mb-0">Um email por semana, só com o que vale a pena.</p>
+        <div class="row align-items-center g-4">
+            <div class="col-lg-5">
+                <h2 class="h4 fw-bold mb-1">Tecnologia com Confiança na BMCHOVA</h2>
+                <p class="text-muted mb-0">Hardware, computadores e periféricos com garantia e suporte garantidos.</p>
             </div>
-            <div class="col-lg-6">
-                <form method="post" action="#" class="d-flex gap-2 flex-wrap">
-                    {% csrf_token %}
-                    <label for="news-email" class="visually-hidden">O teu email</label>
-                    <input id="news-email" type="email" name="email" class="form-control flex-grow-1" placeholder="O teu email" required>
-                    <button type="submit" class="btn btn-primary px-4">Subscrever</button>
-                </form>
+            <div class="col-lg-7">
+                <div class="row g-3 text-start">
+                    <div class="col-sm-4 d-flex align-items-center gap-2">
+                        <i class="bi bi-shield-check text-primary fs-4 fw-bold"></i>
+                        <div>
+                            <strong class="d-block fs-6">Produtos Originais</strong>
+                            <small class="text-muted">Garantia em todos os equipamentos</small>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 d-flex align-items-center gap-2">
+                        <i class="bi bi-truck text-primary fs-4 fw-bold"></i>
+                        <div>
+                            <strong class="d-block fs-6">Entregas Rápidas</strong>
+                            <small class="text-muted">Directamente para a sua empresa ou casa</small>
+                        </div>
+                    </div>
+                    <div class="col-sm-4 d-flex align-items-center gap-2">
+                        <i class="bi bi-headset text-primary fs-4 fw-bold"></i>
+                        <div>
+                            <strong class="d-block fs-6">Suporte Técnico</strong>
+                            <small class="text-muted">Apoio na escolha do teu hardware</small>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
