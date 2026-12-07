@@ -17,9 +17,12 @@
 
 <div class="row mt-4">
     <div class="col">
-        <a href="#" class="btn btn-primary btn-block btn-lg">Pagar</a>
+        <a class="btn btn-outline-secondary mt-3" href="{% url 'pedido:pdf' pedido.pk %}">
+            <i class="fas fa-file-pdf mr-1"></i> Pagar / Baixar PDF do pedido</a>
     </div>
 </div>
 
 
 {% endblock %}
+
+

@@ -16,6 +16,10 @@
         .right { text-align: right; }
         .img { width: 45px; height: 45px; }
         .total { font-size: 14pt; font-weight: bold; text-align: right; margin-top: 12pt; }
+        .nota { font-size: 10pt; margin-top: 6pt; margin-bottom: 6pt; }
+        .banco-nome { width: 25%; font-weight: bold; }
+        .obs { margin-top: 14pt; padding: 7pt; background: #fff8e1; border: 1px solid #f0d98c; font-size: 10pt; }
+        .apoio { margin-top: 10pt; font-size: 10pt; }
     </style>
 </head>
 <body>
@@ -69,5 +73,38 @@
     </table>
 
     <p class="total">Total: {{ pedido.total|formata_preco }}</p>
+
+    <h2>Coordenadas Bancárias</h2>
+    <p class="nota">O pagamento pode ser feito nos seguintes IBAN's:</p>
+    <table>
+        <thead>
+            <tr>
+                <th>Banco</th>
+                <th>IBAN</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="banco-nome">BCI</td>
+                <td>0005.0000.9008.1767.1019.7</td>
+            </tr>
+            <tr>
+                <td class="banco-nome">ATLÂNTICO</td>
+                <td>0055.0000.7828.2935.1013.0</td>
+            </tr>
+            <tr>
+                <td class="banco-nome">BAI</td>
+                <td>0040.0000.6306.5164.1015.1</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <p class="obs">
+        <b>OBS:</b> O cliente precisa pagar 50% antes de receber o produto.
+    </p>
+
+    <p class="apoio">
+        <b>Apoio ao cliente (bm-chova):</b> +244 947 145 957 / 951 237 699
+    </p>
 </body>
 </html>
