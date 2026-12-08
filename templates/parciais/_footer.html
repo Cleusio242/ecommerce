@@ -39,14 +39,22 @@
 
       <!-- Coluna 4: Newsletter -->
       <div class="col-md-4 col-lg-3 col-xl-3 mx-auto mt-3">
-        <h6 class="text-uppercase mb-4 font-weight-bold">Receba Ofertas</h6>
-        <p class="small">Cadastre seu e-mail e receba cupons de desconto exclusivos!</p>
-        <form action="#" method="POST">
-          <div class="input-group mb-3">
-            <input type="email" class="form-control" placeholder="Seu e-mail" aria-label="Seu e-mail" required>
-            <button class="btn btn-primary fw-bold" type="submit">Cadastrar</button>
-          </div>
-        </form>
+          <h6 class="text-uppercase mb-4 font-weight-bold">Ofertas e Novidades</h6>
+          <p class="small mb-3">
+            Aproveite os nossos preços especiais em hardware, computadores e periféricos.
+          </p>
+          <ul class="list-unstyled small mb-3">
+            <li class="mb-2">
+              <i class="fas fa-tag me-2" aria-hidden="true"></i>Preços promocionais atualizados
+            </li>
+            <li class="mb-2">
+              <i class="fas fa-box-open me-2" aria-hidden="true"></i>Novos produtos a chegar
+            </li>
+            <li>
+              <i class="fas fa-shield-alt me-2" aria-hidden="true"></i>Garantia em todos os equipamentos
+            </li>
+          </ul>
+          <a href="{% url 'produto:lista' %}" class="btn btn-primary fw-bold">Ver ofertas</a>
       </div>
 
     </div>
