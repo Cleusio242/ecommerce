@@ -1,7 +1,7 @@
 from django.contrib import admin
 from . import models
 from .models import ConfigurasaoLoja
-from .models import Mensagem, Categoria
+from .models import Mensagem, Categoria, Banner
 
 # Register your models here.
 
@@ -44,3 +44,10 @@ class MensagemAdmin(admin.ModelAdmin):
 
     def has_add_permission(self, request):
         return False  # mensagens só chegam pelo site
+
+
+@admin.register(Banner)
+class BannerAdmin(admin.ModelAdmin):
+    list_display = ('__str__', 'ativo', 'ordem', 'intervalo')
+    list_editable = ('ativo', 'ordem')
+    list_filter = ('ativo',)    

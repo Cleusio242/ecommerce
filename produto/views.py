@@ -9,14 +9,13 @@ from django.db.models import Q
 
 from . import models
 from perfil.models import Perfil
-from .models import Mensagem, Produto, Categoria
-
+from .models import Mensagem, Produto, Categoria, Banner
 
 class ListaProdutos(ListView):
     model = models.Produto
     template_name = 'produto/lista.html'
     context_object_name = 'produtos'
-    paginate_by = 10
+    paginate_by = 12
     ordering = ['-id']
 
     def get_queryset(self):
@@ -30,7 +29,7 @@ class ListaProdutos(ListView):
         ctx = super().get_context_data(**kwargs)
         slug = self.request.GET.get('categoria')
         if slug:
-            ctx['categoria_atual'] = Categoria.objects.filter(slug=slug).first()
+            ctx['categoria_atual'] = Categoria.objects.filter(slug=slug).first()   
         return ctx    
 
 
@@ -291,6 +290,7 @@ class Home(ListView):
         ctx['promocoes'] = produtos.filter(preco_marketing_promocional__gt=0)[:4]
         ctx['novidades'] = produtos.order_by('-id')[:8]
         ctx['categorias'] = Categoria.objects.all()[:6]
+        ctx['banners'] = Banner.objects.filter(ativo=True)
         return ctx
 
 

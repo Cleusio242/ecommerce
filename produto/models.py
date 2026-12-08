@@ -158,3 +158,26 @@ class Mensagem(models.Model):
 
     def __str__(self):
         return f'{self.nome} - {self.assunto}'    
+
+
+
+class Banner(models.Model):
+    titulo = models.CharField('Título', max_length=100, blank=True)
+    descricao = models.CharField('Descrição', max_length=200, blank=True)
+    imagem = models.ImageField('Imagem', upload_to='banners/%Y/%m/')
+    link = models.URLField('Link (opcional)', blank=True)
+    ativo = models.BooleanField('Ativo', default=True)
+    ordem = models.PositiveIntegerField('Ordem', default=0)
+    intervalo = models.PositiveIntegerField(
+        'Intervalo (ms)', default=5000,
+        help_text='Tempo de exibição em milissegundos. Ex.: 5000 = 5 segundos.'
+    )
+
+    class Meta:
+        verbose_name = 'Banner'
+        verbose_name_plural = 'Banners'
+        ordering = ['ordem', 'id']
+
+    def __str__(self):
+        return self.titulo or f'Banner {self.pk}'
+    
