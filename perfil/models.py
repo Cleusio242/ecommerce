@@ -9,20 +9,22 @@ from utils.validabi import validar_bi_angolano
 class Perfil(models.Model):
     usuario = models.OneToOneField(User, on_delete=models.CASCADE, verbose_name='usuário')
     idade = models.PositiveIntegerField()
-    data_nascimento = models.DateField()
+    data_nascimento = models.DateField(null=True, blank=True)
     
     # CORRIGIDO: Removido o widget daqui (o widget vai para o Forms/Admin, não no Model)
     bi = models.CharField(
-        max_length=14, 
+        max_length=14,
         unique=True,
+        null=True,
+        blank=True,
         validators=[validar_bi_angolano],
         help_text="Ex: 006151112LA041"
     )
     
     endereco = models.CharField(max_length=50)
     numero = models.CharField(max_length=9)
-    bairro = models.CharField(max_length=30)
-    cidade = models.CharField(max_length=30)
+    bairro = models.CharField(max_length=30, blank=True, default='')
+    cidade = models.CharField(max_length=30, blank=True, default='')
     provincia = models.CharField(
         max_length=2,
         default='LA',

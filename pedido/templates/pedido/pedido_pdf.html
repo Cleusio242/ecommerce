@@ -27,6 +27,7 @@
     <p class="muted">Emitido em {% now "d/m/Y H:i" %}</p>
 
     <h2>Informações do pedido</h2>
+   
     <table>
         <tr>
             <td><b>Número:</b> {{ pedido.id }}</td>
@@ -35,6 +36,25 @@
         <tr>
             <td><b>Qtd. de itens:</b> {{ pedido.qtd_total }}</td>
             <td><b>Total a pagar:</b> {{ pedido.total|formata_preco }}</td>
+        </tr>
+    </table>
+
+    <h2>Dados do cliente</h2>
+    <table>
+        <tr>
+            <td><b>Cliente:</b> {{ pedido.usuario.first_name|default:pedido.usuario.username }}</td>
+            <td><b>E-mail:</b> {{ pedido.usuario.email }}</td>
+        </tr>
+        <tr>
+            <td><b>Telefone:</b> {{ pedido.usuario.perfil.numero }}</td>
+            <td></td>
+        </tr>
+        <tr>
+            <td colspan="2">
+                <b>Endereço de entrega:</b>
+                {{ pedido.usuario.perfil.endereco }}, nº {{ pedido.usuario.perfil.numero }}
+                - {{ pedido.usuario.perfil.get_provincia_display }}
+            </td>
         </tr>
     </table>
 

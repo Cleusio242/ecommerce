@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% load crispy_forms_tags %}
+
+{% block titulo %}Recuperar senha | {% endblock %}
+
+{% block conteudo %}
+<div class="row justify-content-center">
+    <div class="col-lg-5 mt-4 mb-5">
+        <div class="card border-0 shadow-sm" style="border-radius:16px;">
+            <div class="card-body p-4">
+                <h4 class="mb-1">Esqueceu a senha?</h4>
+                <p class="text-muted small mb-4">
+                    Digite o e-mail do seu cadastro e enviaremos um link para criar uma nova senha.
+                </p>
+                <form method="POST">
+                    {% csrf_token %}
+                    {{ form|crispy }}
+                    <button type="submit" class="btn btn-primary w-100 mt-2">Enviar link</button>
+                </form>
+                <div class="text-center mt-3">
+                    <a href="{% url 'perfil:criar' %}" class="small">Voltar ao login</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

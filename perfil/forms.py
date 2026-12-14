@@ -7,8 +7,13 @@ class PerfilForm(forms.ModelForm):
     class Meta:
         model = models.Perfil
         fields = '__all__'
-        exclude = ('usuario',)
+        exclude = ('usuario', 'data_nascimento', 'bi', 'bairro', 'cidade')
 
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        for nome, campo in self.fields.items():
+            if not isinstance(campo.widget, forms.Select):
+                campo.widget.attrs.setdefault('placeholder', campo.label or nome.capitalize())    
 
 class UserForm(forms.ModelForm):
     password = forms.CharField(
@@ -28,9 +33,16 @@ class UserForm(forms.ModelForm):
 
         self.usuario = usuario
 
+        for nome, campo in self.fields.items():
+            campo.widget.attrs.setdefault('placeholder', campo.label or nome.capitalize())
+        self.fields['username'].widget.attrs['autocomplete'] = 'username'
+        self.fields['password'].widget.attrs['autocomplete'] = 'new-password'
+        self.fields['password2'].widget.attrs['autocomplete'] = 'new-password'
+        self.fields['email'].required = True
+
     class Meta:
         model = User
-        fields = ('first_name', 'last_name', 'username', 'password',
+        fields = ('first_name', 'username', 'password',
                   'password2', 'email')
 
     def clean(self, *args, **kwargs):
@@ -39,12 +51,9 @@ class UserForm(forms.ModelForm):
         validation_error_msgs = {}
 
         usuario_data = cleaned.get('username')
-        email_data = cleaned.get('email')
+        email_data = (cleaned.get('email') or '').strip()
         password_data = cleaned.get('password')
         password2_data = cleaned.get('password2')
-
-        usuario_db = User.objects.filter(username=usuario_data).first()
-        email_db = User.objects.filter(email=email_data).first()
 
         error_msg_user_exists = 'Usuário já existe'
         error_msg_email_exists = 'E-mail já existe'
@@ -52,16 +61,19 @@ class UserForm(forms.ModelForm):
         error_msg_password_short = 'Sua senha precisa de pelo menos 6 caracteres'
         error_msg_required_field = 'Este campo é obrigatório.'
 
+        usuarios = User.objects.all()
+        if self.usuario:
+            # Na atualização, ignora o próprio utilizador
+            usuarios = usuarios.exclude(pk=self.usuario.pk)
+
+        if usuario_data and usuarios.filter(username=usuario_data).exists():
+            validation_error_msgs['username'] = error_msg_user_exists
+
+        if email_data and usuarios.filter(email__iexact=email_data).exists():
+            validation_error_msgs['email'] = error_msg_email_exists
+
         # Usuários logados: atualização
         if self.usuario:
-            if usuario_db:
-                if usuario_data != usuario_db.username:
-                    validation_error_msgs['username'] = error_msg_user_exists
-
-            if email_db:
-                if email_data != email_db.email:
-                    validation_error_msgs['email'] = error_msg_email_exists
-
             if password_data:
                 if password_data != password2_data:
                     validation_error_msgs['password'] = error_msg_password_match
@@ -72,12 +84,6 @@ class UserForm(forms.ModelForm):
 
         # Usuários não logados: cadastro
         else:
-            if usuario_db:
-                validation_error_msgs['username'] = error_msg_user_exists
-
-            if email_db:
-                validation_error_msgs['email'] = error_msg_email_exists
-
             if not password_data:
                 validation_error_msgs['password'] = error_msg_required_field
 
@@ -88,7 +94,7 @@ class UserForm(forms.ModelForm):
                 validation_error_msgs['password'] = error_msg_password_match
                 validation_error_msgs['password2'] = error_msg_password_match
 
-            if len(password_data) < 6:
+            if len(password_data or '') < 6:
                 validation_error_msgs['password'] = error_msg_password_short
 
         if validation_error_msgs:

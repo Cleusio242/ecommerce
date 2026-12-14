@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+
+{% block titulo %}Senha alterada | {% endblock %}
+
+{% block conteudo %}
+<div class="row justify-content-center">
+    <div class="col-lg-5 mt-4 mb-5">
+        <div class="card border-0 shadow-sm text-center" style="border-radius:16px;">
+            <div class="card-body p-4">
+                <i class="far fa-check-circle fa-3x text-success mb-3" aria-hidden="true"></i>
+                <h4>Senha alterada com sucesso</h4>
+                <p class="text-muted">Já pode entrar com a nova senha.</p>
+                <a href="{% url 'perfil:criar' %}" class="btn btn-primary">Entrar</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

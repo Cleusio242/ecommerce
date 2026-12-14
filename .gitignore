@@ -6,7 +6,7 @@ __pycache__
 db.sqlite3
 /media/
 /static/
-project/local_settings.py
+loja/local_settings.py
 
 # Backup files # 
 *.bak 
@@ -36,7 +36,7 @@ project/local_settings.py
 .idea/**/uiDesigner.xml
 .idea/**/dbnavigator.xml
 
-# Gradle
+# Gradle 
 .idea/**/gradle.xml
 .idea/**/libraries
 

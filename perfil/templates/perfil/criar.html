@@ -1,60 +1,196 @@
 {% extends 'base.html' %}
+{% load static %}
 {% load crispy_forms_tags %}
 
 {% block titulo %}Criar perfil | {% endblock %}
 
+
 {% block conteudo %}
 
-<div class="row">
+<style>
+
+.auth-card { border: 0; border-radius: 16px; box-shadow: 0 4px 24px rgba(0, 0, 0, .07); }
+
+.auth-card .card-body { padding: 2rem; }
+
+.auth-icon {
+
+width: 48px; height: 48px; border-radius: 12px;
+
+display: inline-flex; align-items: center; justify-content: center;
+
+background: rgba(13, 110, 253, .1); color: #0d6efd; font-size: 1.2rem;
+
+margin-bottom: 1rem;
+
+}
+
+.form-section {
+
+font-size: .75rem; font-weight: 700; text-transform: uppercase;
+
+letter-spacing: .06em; color: #868e96;
+
+margin: 1.5rem 0 1rem; padding-bottom: .4rem; border-bottom: 1px solid #eee;
+
+}
+
+/* Campos do crispy e do login */
+
+.form-modern label { font-size: .8rem; font-weight: 600; color: #495057; margin-bottom: .35rem; }
+
+.form-modern .form-control,
+
+.form-modern .form-select,
+
+.form-modern select {
+
+border-radius: 10px; padding: .7rem .9rem; border: 1px solid #dee2e6;
+
+background-color: #f8f9fa; height: auto;
+
+transition: border-color .15s, box-shadow .15s, background-color .15s;
+
+}
+
+.form-modern .form-control:focus,
+
+.form-modern .form-select:focus,
+
+.form-modern select:focus {
+
+background-color: #fff; border-color: #0d6efd;
+
+box-shadow: 0 0 0 .2rem rgba(13, 110, 253, .15);
+
+}
+
+.form-modern .asteriskField { color: #dc3545; margin-left: 2px; }
+
+.form-modern .is-invalid { border-color: #dc3545; }
+
+.form-modern .invalid-feedback,
+
+.form-modern .form-text,
+
+.form-modern .help-block,
+
+.form-modern small { font-size: .78rem; }
+
+.form-modern .form-group,
+
+.form-modern .mb-3 { margin-bottom: 1rem; }
+
+.btn-modern { border-radius: 10px; padding: .8rem 1rem; font-weight: 600; }
+
+
+
+/* Campo de senha com botão mostrar/ocultar */
+
+.pw-wrap { position: relative; }
+
+.pw-wrap .form-control { padding-right: 3rem; }
+
+.pw-toggle {
+
+position: absolute; right: .5rem; top: 50%; transform: translateY(-50%);
+
+border: 0; background: transparent; color: #868e96; padding: .4rem .6rem; cursor: pointer;
+
+}
+
+.pw-toggle:hover { color: #0d6efd; }
+
+.forgot-link { font-size: .85rem; text-decoration: none; }
+
+.forgot-link:hover { text-decoration: underline; }
+
+</style>
+
+
+<div class="row justify-content-center">
 
     {% if not request.user.is_authenticated %}
-    <div class="col-lg mt-3">
-        <h4>Login</h4>
-        <p>Se você já fez cadastro, basta entrar com seu usuário e senha abaixo:</p>
+    <div class="col-lg-5 mt-4">
+        <div class="card auth-card h-100">
+            <div class="card-body">
+                <span class="auth-icon"><i class="fas fa-sign-in-alt" aria-hidden="true"></i></span>
+                <h4 class="mb-1">Entrar</h4>
+                <p class="text-muted small mb-4">Já tem conta? Entre com o seu usuário e senha.</p>
 
-        <form method="POST" action="{% url 'perfil:login' %}">
-            {% csrf_token %}
-            <div class="form-group">
-                <label for="InputUsuario1">Usuário</label>
-                <input type="text" name='username' class="form-control" id="InputUsuario1"
-                    aria-describedby="usuarioHelp" placeholder="Digite seu usuário">
+                <form method="POST" action="{% url 'perfil:login' %}" class="form-modern">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="InputUsuario1" class="form-label">Usuário</label>
+                        <input type="text" name="username" class="form-control" id="InputUsuario1"
+                            placeholder="Digite seu usuário" autocomplete="username">
+                    </div>
+
+                    <div class="mb-2">
+                        <label for="exampleInputPassword1" class="form-label">Senha</label>
+                        <div class="pw-wrap">
+                            <input name="password" type="password" class="form-control" id="exampleInputPassword1"
+                                placeholder="Digite sua senha" autocomplete="current-password">
+                            <button type="button" class="pw-toggle" data-target="exampleInputPassword1"
+                                aria-label="Mostrar ou ocultar senha">
+                                <i class="far fa-eye" aria-hidden="true"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="text-end mb-4">
+                        <a href="{% url 'perfil:password_reset' %}" class="forgot-link">Esqueceu a senha?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-modern w-100">Entrar</button>
+                </form>
             </div>
-            <div class="form-group">
-                <label for="exampleInputPassword1">Senha:</label>
-                <input name='password' type="password" class="form-control" id="exampleInputPassword1"
-                    placeholder="Digite sua senha">
-            </div>
-            <button type="submit" class="btn btn-primary btn-block btn-lg">Entrar</button>
-        </form>
-
-
+        </div>
     </div>
     {% endif %}
 
-    <div class="col-lg mt-3">
+    <div class="{% if request.user.is_authenticated %}col-lg-8{% else %}col-lg-7{% endif %} mt-4 mb-5">
+        <div class="card auth-card">
+            <div class="card-body">
+                <span class="auth-icon"><i class="far fa-user" aria-hidden="true"></i></span>
 
-        {% block titulocadastro %}
-        <h4>Cadastro</h4>
-        <p>
-            Caso ainda não tenha cadastro, utilize o formulário a seguir para se
-            cadastrar
-        </p>
-        {% endblock %}
+                {% block titulocadastro %}
+                <h4>Cadastro</h4>
+                <p class="text-muted small">
+                    Caso ainda não tenha cadastro, utilize o formulário a seguir para se cadastrar.
+                </p>
+                {% endblock %}
 
-        <form method="POST" action="">
-            {% csrf_token %}
-            {{ userform|crispy }}
-            {{ perfilform|crispy }}
+                <form method="POST" action="" class="form-modern">
+                    {% csrf_token %}
 
-            <div class="row">
-                <div class="col">
-                    <button type="submit" class='btn btn-primary btn-block btn-lg'>
-                        Enviar
+                    <div class="form-section">Dados pessoais e de acesso</div>
+                    {{ userform|crispy }}
+
+                    <div class="form-section">Contacto e endereço de entrega</div>
+                    {{ perfilform|crispy }}
+
+                    <button type="submit" class="btn btn-primary btn-modern w-100 mt-2">
+                        <i class="fas fa-check me-1" aria-hidden="true"></i> Enviar
                     </button>
-                </div>
+                </form>
             </div>
-        </form>
+        </div>
     </div>
 </div>
+
+<script>
+    // Mostrar/ocultar senha no formulário de login
+    document.querySelectorAll('.pw-toggle').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            var input = document.getElementById(btn.dataset.target);
+            var icon = btn.querySelector('i');
+            var mostrar = input.type === 'password';
+            input.type = mostrar ? 'text' : 'password';
+            icon.classList.toggle('fa-eye', !mostrar);
+            icon.classList.toggle('fa-eye-slash', mostrar);
+        });
+    });
+</script>
 
 {% endblock %}

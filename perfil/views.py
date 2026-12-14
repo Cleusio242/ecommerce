@@ -75,7 +75,7 @@ class Criar(BasePerfil):
         password = self.userform.cleaned_data.get('password')
         email = self.userform.cleaned_data.get('email')
         first_name = self.userform.cleaned_data.get('first_name')
-        last_name = self.userform.cleaned_data.get('last_name')
+        
 
         # Usuário logado
         if self.request.user.is_authenticated:
@@ -89,7 +89,6 @@ class Criar(BasePerfil):
 
             usuario.email = email
             usuario.first_name = first_name
-            usuario.last_name = last_name
             usuario.save()
 
             if not self.perfil:
