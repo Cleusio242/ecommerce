@@ -2,8 +2,24 @@ from django.db import models
 from django.contrib.auth.models import User
 
 
+PROVINCIAS = [
+    (nome, nome) for nome in (
+        'Bengo', 'Benguela', 'Bié', 'Cabinda', 'Cuando', 'Cuanza Norte',
+        'Cuanza Sul', 'Cubango', 'Cunene', 'Huambo', 'Huíla',
+        'Icolo e Bengo', 'Luanda', 'Lunda Norte', 'Lunda Sul', 'Malanje',
+        'Moxico', 'Moxico Leste', 'Namibe', 'Uíge', 'Zaire',
+    )
+]
+
+
 class Pedido(models.Model):
     usuario = models.ForeignKey(User, on_delete=models.CASCADE)
+    email = models.EmailField('E-mail', blank=True)
+    endereco = models.CharField('Endereço', max_length=255, blank=True)
+    numero = models.CharField('Número', max_length=30, blank=True)
+    provincia = models.CharField(
+        'Província', max_length=30, blank=True, choices=PROVINCIAS
+    )
     total = models.FloatField()
     qtd_total = models.PositiveIntegerField(default=0)
     status = models.CharField(
@@ -18,6 +34,12 @@ class Pedido(models.Model):
             ('F', 'Finalizado'),
         )
     )
+
+    def save(self, *args, **kwargs):
+        # Se o e-mail estiver vazio, usa o e-mail da conta do cliente
+        if not self.email and self.usuario_id:
+            self.email = self.usuario.email
+        super().save(*args, **kwargs)
 
     def __str__(self):
         return f'Pedido N. {self.pk}'

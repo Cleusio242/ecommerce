@@ -4,8 +4,9 @@ from django.views import View
 from django.http import HttpResponse
 from django.contrib import messages
 
+from perfil.models import Perfil
 from produto.models import Variacao
-from .models import Pedido, ItemPedido
+from .models import Pedido, ItemPedido, PROVINCIAS
 
 from utils import utils
 
@@ -93,11 +94,27 @@ class SalvarPedido(View):
         qtd_total_carrinho = utils.cart_total_qtd(carrinho)
         valor_total_carrinho = utils.cart_totals(carrinho)
 
+        perfil = Perfil.objects.filter(usuario=self.request.user).first()
+        dados_cliente = {}
+
+        if perfil:
+            partes = [perfil.endereco, perfil.bairro, perfil.cidade]
+            provincia = perfil.get_provincia_display()
+
+            dados_cliente = {
+                'endereco': ', '.join(p for p in partes if p),
+                'numero': perfil.numero,
+                # Fica vazia se não existir na lista do pedido
+                'provincia': provincia
+                if provincia in dict(PROVINCIAS) else '',
+            }
+
         pedido = Pedido(
             usuario=self.request.user,
             total=valor_total_carrinho,
             qtd_total=qtd_total_carrinho,
             status='C',
+            **dados_cliente,
         )
 
         pedido.save()
@@ -143,8 +160,6 @@ class Lista(DispatchLoginRequiredMixin, ListView):
     template_name = 'pedido/lista.html'
     paginate_by = 10
     ordering = ['-id']
-
-
 
 
 class PedidoPDF(DispatchLoginRequiredMixin, DetailView):

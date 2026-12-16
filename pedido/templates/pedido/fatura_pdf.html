@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        @page { size: A4; margin: 2cm; }
+        body { font-family: Helvetica; font-size: 11pt; }
+        h1 { font-size: 20pt; }
+        table { width: 100%; }
+        th { background-color: #eeeeee; text-align: left; }
+        th, td { border-bottom: 1px solid #cccccc; padding: 5px; }
+        .total { text-align: right; font-size: 14pt; }
+    </style>
+</head>
+<body>
+    <h1>Fatura do Pedido N.º {{ pedido.pk }}</h1>
+    <p>Estado: {{ pedido.get_status_display }}</p>
+
+    <h3>Dados do cliente</h3>
+    <p>
+        <b>Nome:</b> {{ cliente }}<br>
+        <b>E-mail:</b> {{ pedido.email|default:"-" }}<br>
+        <b>Endereço:</b> {{ pedido.endereco|default:"-" }}<br>
+        <b>Número:</b> {{ pedido.numero|default:"-" }}<br>
+        <b>Província:</b> {{ pedido.provincia|default:"-" }}
+    </p>
+
+    <h3>Itens</h3>
+    <table>
+        <tr>
+            <th>Produto</th><th>Variação</th><th>Qtd.</th>
+            <th>Preço unit.</th><th>Total</th>
+        </tr>
+        {% for item in itens %}
+        <tr>
+            <td>{{ item.produto }}</td>
+            <td>{{ item.variacao }}</td>
+            <td>{{ item.quantidade }}</td>
+            <td>{{ item.unitario }}</td>
+            <td>{{ item.total }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <p>Quantidade total: {{ pedido.qtd_total }}</p>
+    <p class="total"><b>Total: {{ total }}</b></p>
+</body>
+</html>

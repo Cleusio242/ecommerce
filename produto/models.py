@@ -54,6 +54,8 @@ class Produto(models.Model):
         )
     )
 
+    visivel = models.BooleanField('Visível', default=True)
+
     def get_preco_formatado(self):
         return utils.formata_preco(self.preco_marketing)
     get_preco_formatado.short_description = 'Preço'

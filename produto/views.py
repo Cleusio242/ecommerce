@@ -11,6 +11,30 @@ from . import models
 from perfil.models import Perfil
 from .models import Mensagem, Produto, Categoria, Banner
 
+
+def remover_ocultos(request):
+    """Tira do carrinho os produtos que deixaram de estar visíveis."""
+    carrinho = request.session.get('carrinho')
+    if not carrinho:
+        return
+
+    visiveis = {
+        str(pk) for pk in models.Variacao.objects.filter(
+            id__in=list(carrinho), produto__visivel=True
+        ).values_list('id', flat=True)
+    }
+    ocultos = [vid for vid in carrinho if vid not in visiveis]
+
+    if ocultos:
+        for vid in ocultos:
+            del carrinho[vid]
+        request.session.save()
+        messages.warning(
+            request,
+            'Removemos do carrinho produtos que já não estão disponíveis.'
+        )
+
+
 class ListaProdutos(ListView):
     model = models.Produto
     template_name = 'produto/lista.html'
@@ -19,7 +43,7 @@ class ListaProdutos(ListView):
     ordering = ['-id']
 
     def get_queryset(self):
-        qs = super().get_queryset()
+        qs = super().get_queryset().filter(visivel=True)
         slug = self.request.GET.get('categoria')
         if slug:
             qs = qs.filter(categoria__slug=slug)
@@ -58,6 +82,7 @@ class Busca(ListaProdutos):
 
 class DetalheProduto(DetailView):
     model = models.Produto
+    queryset = models.Produto.objects.filter(visivel=True)
     template_name = 'produto/detalhe.html'
     context_object_name = 'produto'
     slug_url_kwarg = 'slug'
@@ -81,6 +106,13 @@ class AdicionarAoCarrinho(View):
         variacao = get_object_or_404(models.Variacao, id=variacao_id)
         variacao_estoque = variacao.estoque
         produto = variacao.produto
+
+        if not produto.visivel:
+            messages.error(
+                self.request,
+                'Produto indisponível'
+            )
+            return redirect('produto:lista')
 
         produto_id = produto.id
         produto_nome = produto.nome
@@ -215,6 +247,8 @@ class DiminuirDoCarrinho(View):
 
 class Carrinho(View):
     def get(self, *args, **kwargs):
+        remover_ocultos(self.request)
+
         contexto = {
             'carrinho': self.request.session.get('carrinho', {})
         }
@@ -235,6 +269,8 @@ class ResumoDaCompra(View):
                 'Usuário sem perfil.'
             )
             return redirect('perfil:criar')
+
+        remover_ocultos(self.request)
 
         if not self.request.session.get('carrinho'):
             messages.error(
@@ -279,12 +315,13 @@ def faleconosco(request):
 
 class Home(ListView):
     model = Produto
+    queryset = Produto.objects.filter(visivel=True)
     template_name = 'produto/home.html'
     context_object_name = 'produtos'
 
     def get_context_data(self, **kwargs):
         ctx = super().get_context_data(**kwargs)
-        produtos = Produto.objects.all()
+        produtos = Produto.objects.filter(visivel=True)
 
         ctx['destaques'] = produtos.order_by('-id')[:3]
         ctx['promocoes'] = produtos.filter(preco_marketing_promocional__gt=0)[:4]

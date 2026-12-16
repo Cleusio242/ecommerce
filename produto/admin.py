@@ -16,7 +16,10 @@ class CategoriaAdmin(admin.ModelAdmin):
 
 
 class ProdutoAdmin(admin.ModelAdmin):
-    list_display = ['nome', 'descricao_curta', 'get_preco_formatado', 'get_preco_promocional_formatado']
+    list_display = ['nome', 'descricao_curta', 'get_preco_formatado',
+                    'get_preco_promocional_formatado', 'visivel']
+    list_editable = ['visivel']
+    list_filter = ['visivel']
 
     inlines = [
         VariacaoInline
